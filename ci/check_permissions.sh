@@ -11,7 +11,8 @@ set -euo pipefail
 
 AAPT="$1"; APK="$2"
 
-allowed="android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES"
+allowed="android.permission.INTERNET
+android.permission.REQUEST_INSTALL_PACKAGES"
 
 dump="$("$AAPT" dump permissions "$APK")"
 while IFS= read -r line; do
