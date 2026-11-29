@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionName = "0.2.5"
-val appVersionCode = 8
+val appVersionName = "0.2.6"
+val appVersionCode = 9
 
 base {
     archivesName.set("kapan-v$appVersionName")
@@ -39,6 +39,11 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+    }
+
+    buildFeatures {
+        // the self-updater (UpdateCheck) reads BuildConfig.VERSION_NAME
+        buildConfig = true
     }
 
     compileOptions {

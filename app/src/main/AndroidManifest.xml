@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- The app shows public event/film listings fetched from vanipy.com.
-         This is the only permission; listings cache on the phone for
-         offline reading and the widget refreshes at most every few hours. -->
+    <!-- The app shows public event/film listings fetched from vanipy.com;
+         listings cache on the phone for offline reading and the widget
+         refreshes at most every few hours. INTERNET also serves the
+         self-update check against this repo's own GitHub releases
+         (owner-approved 2026-11-29, review choice B: every gallery app
+         updates itself tindak-style). REQUEST_INSTALL_PACKAGES lets the
+         updater hand the downloaded APK to the system installer, which
+         shows its own confirmation; nothing installs silently. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="kapan"
@@ -35,5 +41,10 @@
         <service
             android:name=".KapanWidgetService"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver android:name=".InstallStatusReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.vanipy.kapan.INSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Permission gate for kapan.
 #
-# kapan requests exactly one Android permission, tied to its only feature
-# (see AndroidManifest.xml comments):
-#   INTERNET - fetch the public listings from vanipy.com for cache + widget
+# kapan requests exactly two Android permissions (see AndroidManifest.xml comments):
+#   INTERNET - fetch the public listings from vanipy.com for cache + widget,
+#              and the self-update check against this repo's own releases
+#   REQUEST_INSTALL_PACKAGES - hand the downloaded update APK to the system
+#              installer (owner-approved 2026-11-29, review choice B)
 # Anything else fails the release loudly so the drift is re-reviewed.
 set -euo pipefail
 
 AAPT="$1"; APK="$2"
 
-allowed="android.permission.INTERNET"
+allowed="android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES"
 
 dump="$("$AAPT" dump permissions "$APK")"
 while IFS= read -r line; do
@@ -30,4 +32,4 @@ for need in $allowed; do
     fi
 done
 
-echo "permission gate: exactly the one declared permission is requested"
+echo "permission gate: exactly the two declared permissions are requested"
