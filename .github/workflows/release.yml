@@ -118,9 +118,7 @@ jobs:
           cat > notes.md <<NOTES
           kapan ${VER}: developer events and film/festival dates in jakarta & jogja, in one app. Two audience tabs (developers, moviegoers) over the public listings on vanipy.com/kapan, cached on the phone for offline reading. The home-screen widget shows the next event and the next film date - a small circular countdown at 1x1, both audiences at larger sizes; it redraws from the cache on the system tick and fetches only when the cache is over three hours old.
 
-          Two permissions: INTERNET for the listing fetches and the self-update check against this repo's own releases, and REQUEST_INSTALL_PACKAGES so a downloaded update can be handed to the system installer (self-update added in 0.2.6, owner-approved 2026-11-29; the installer always asks first). No account, no tracking, no background services.
-
-          0.2.6 adds tindak-style self-update: on app open the app checks this repo's releases (prereleases included, since that is how kapan publishes), offers only a strictly newer version, verifies GitHub's sha256 digest and the kapan signing certificate before installing, and leaves the final confirmation to Android.
+          One permission (INTERNET) for the listing fetches. No account, no tracking, no background services.
 
           Signed with the kapan key (certificate SHA-256 ${EXPECTED_CERT_SHA256}). The APK's SHA-256 is the digest on the release asset.
           NOTES

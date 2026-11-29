@@ -47,7 +47,6 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         ticker.post(tick);
-        UpdatePrompt.check(this); // self-update offer (tindak-style); no-ops when no newer release
     }
 
     @Override
