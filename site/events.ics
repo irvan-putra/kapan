@@ -6,51 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:kapan dev events
 X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
-UID:luma-evt-E5gruzrIskfDE8h@kapan
-DTSTAMP:20261124T063505Z
-DTSTART:20261125T050000Z
-DTEND:20261125T100000Z
-SUMMARY:From SAP to AI: Building Your Data Foundation with Fivetran and S
- nowflake on AWS
-LOCATION:AWS (Amazon Web Services) Jakarta Office
-URL:https://lu.ma/ye9ovqrp
-DESCRIPTION:https://lu.ma/ye9ovqrp
-END:VEVENT
-BEGIN:VEVENT
-UID:luma-evt-5zWDseFIaZufez0@kapan
-DTSTAMP:20261124T063505Z
-DTSTART:20261125T113000Z
-DTEND:20261125T143000Z
-SUMMARY:Build 24/7 AI Team for Your Businesses | Road to SCALECON 2027
-LOCATION:Centennial Tower
-URL:https://lu.ma/nqv9479h
-DESCRIPTION:https://lu.ma/nqv9479h
-END:VEVENT
-BEGIN:VEVENT
-UID:evt-tYJ8oBwUss7ttko@events.lu.ma@kapan
-DTSTAMP:20261124T063505Z
-DTSTART:20261126T083000Z
-DTEND:20261126T100000Z
-SUMMARY:On-site mini Hackathon (Qwen Conference 2026 Breakout session)
-LOCATION:Raffles Jakarta\, Ciputra World\, Jl. Prof. DR. Satrio No.Kav 3 
- – 5\, RT.18/RW.4\, Kuningan\, Karet Kuningan\, Kecamatan Setiabudi\, K
- ota Jakarta Selatan\, Daerah Khusus Ibukota Jakarta 12940\, Indonesia
-URL:https://lu.ma/calendar/cal-voSSwwLPSpm5LRL
-DESCRIPTION:https://lu.ma/calendar/cal-voSSwwLPSpm5LRL
-END:VEVENT
-BEGIN:VEVENT
-UID:event_317297987@meetup.com@kapan
-DTSTAMP:20261124T063505Z
-DTSTART:20261130T080000Z
-DTEND:20261130T090000Z
-SUMMARY:OWASP Jakarta Security Week #2
-LOCATION:online
-URL:https://www.meetup.com/owasp-jakarta-chapter/events/317297987/
-DESCRIPTION:https://www.meetup.com/owasp-jakarta-chapter/events/317297987/
-END:VEVENT
-BEGIN:VEVENT
 UID:event_317465233@meetup.com@kapan
-DTSTAMP:20261124T063505Z
+DTSTAMP:20261201T033947Z
 DTSTART:20261209T100000Z
 DTEND:20261209T133000Z
 SUMMARY:AWS User Group Jakarta x Commvault: Race to Recover: Mission Earth
