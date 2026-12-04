@@ -1,10 +1,10 @@
 {
   "check": "luma-profile",
-  "ran_at": "2026-12-03T08:57:26+07:00",
-  "status": "ok",
+  "ran_at": "2026-12-04T10:27:42+07:00",
+  "status": "changed",
   "http_status": 200,
-  "content_sha256": "64dedde476c77a74479f4f3d953b1e203a7d0bc722973acef4c209adfe72a26a",
-  "content_note": "unchanged",
+  "content_sha256": "d1dc13a914ebe01749eb6c08baf54c5b6a779011d690387d20fa2cb6ba304d2f",
+  "content_note": "public profile content changed since last run",
   "expected_interval_hours": 24,
   "note": "Public profile only. The signed-in registrations list is an agent-side check, deliberately not in CI."
 }
