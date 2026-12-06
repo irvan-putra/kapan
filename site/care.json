@@ -1,6 +1,6 @@
 {
  "app": "kapan",
- "generated_at": "2026-12-01T16:17:17.795786Z",
+ "generated_at": "2026-12-06T12:49:02.145598Z",
  "timezone": "Asia/Jakarta",
  "items": [
   {
@@ -16,15 +16,15 @@
    "date_only": true
   },
   {
-   "uid": "luma-evt-yEuyMtWqTgHC1OF",
-   "title": "10 Tahun PyJogja Conference",
-   "start": "2026-12-05T02:00:00Z",
-   "end": "2026-12-05T10:00:00Z",
+   "uid": "care-icmeethub35iccomendyear2026gathering-2026-12-10",
+   "title": "iC-MeetHub #35 \"iCCom End Year 2026 Gathering\"",
+   "start": "2026-12-10T11:00:00Z",
+   "end": null,
    "kind": "event",
    "role": "going",
-   "url": "https://luma.com/zxru86nc",
-   "where": "Garuda Spark Innovation Hub - Yogyakarta",
-   "poster": "https://images.lumacdn.com/uploads/dm/f9573ed0-619a-4f1a-aa48-9e82ad11aafe.png",
+   "url": "https://idcloudcommunity.org/event/ic-meethub35/",
+   "where": "Cozwin Coffe & Ice Cream, Jatinegara",
+   "poster": null,
    "date_only": false
   },
   {
@@ -42,13 +42,13 @@
   {
    "uid": "luma-evt-jkvPPtCG1Vu97jV",
    "title": "AI for Indonesia Hackathon (early interest check)",
-   "start": "2026-12-19T01:00:00Z",
-   "end": "2026-12-19T14:00:00Z",
+   "start": "2027-01-30T01:00:00Z",
+   "end": "2027-01-30T14:00:00Z",
    "kind": "event",
    "role": "going",
    "url": "https://luma.com/gkfaddxl",
    "where": "Jakarta",
-   "poster": "https://images.lumacdn.com/uploads/uf/7e1f87c0-52b5-4257-a8fa-ad8fddf8a44e.png",
+   "poster": "https://images.lumacdn.com/uploads/22/26e59d4b-460d-40e1-a7b8-23eec6c83dd5.png",
    "date_only": false
   }
  ]

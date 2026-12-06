@@ -7,11 +7,23 @@ X-WR-CALNAME:kapan dev events
 X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
 UID:event_317465233@meetup.com@kapan
-DTSTAMP:20261201T161717Z
+DTSTAMP:20261206T124902Z
 DTSTART:20261209T100000Z
 DTEND:20261209T133000Z
 SUMMARY:AWS User Group Jakarta x Commvault: Race to Recover: Mission Earth
 URL:https://www.meetup.com/aws-ug-jakarta/events/317465233/
 DESCRIPTION:https://www.meetup.com/aws-ug-jakarta/events/317465233/
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-gyknpZXrOtqGtGr@events.lu.ma@kapan
+DTSTAMP:20261206T124902Z
+DTSTART:20261212T070000Z
+DTEND:20261212T100000Z
+SUMMARY:PythonID Jakarta December 2026 Meetup
+LOCATION:Cozwin coffee & ice cream Jalan Bekasi I no 9\, jakarta timur\, 
+ jatinegara\, RT.7/RW.2\, Rw. Bunga\, Kecamatan Jatinegara\, Kota Jakarta
+  Timur\, Daerah Khusus Ibukota Jakarta 13350\, Indonesia
+URL:https://lu.ma/unr7xdpf
+DESCRIPTION:https://lu.ma/unr7xdpf
 END:VEVENT
 END:VCALENDAR
