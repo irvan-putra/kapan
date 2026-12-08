@@ -1,10 +1,15 @@
 {
   "check": "luma-profile",
-  "ran_at": "2026-12-08T21:10:05+07:00",
+  "ran_at": "2026-12-08T21:10:45+07:00",
   "status": "ok",
   "http_status": 200,
   "content_sha256": "fd7b97b694a676b0046fbb9a983fae232136f1e81241e5e86339ac01190c3918",
   "content_note": "unchanged",
+  "content_text": "Irvan Putra \u00b7 Luma Skip to Content Discover Events Sign In Irvan Putra @ irvanipy Still looking for his own universe. Joined May 2023 56 Hosted 128 Attended",
+  "counters": {
+    "hosted": 56,
+    "attended": 128
+  },
   "expected_interval_hours": 24,
   "note": "Public profile only. The signed-in registrations list is an agent-side check, deliberately not in CI."
 }
