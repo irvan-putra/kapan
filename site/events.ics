@@ -7,7 +7,7 @@ X-WR-CALNAME:kapan dev events
 X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
 UID:event_317465233@meetup.com@kapan
-DTSTAMP:20261206T124902Z
+DTSTAMP:20261208T124343Z
 DTSTART:20261209T100000Z
 DTEND:20261209T133000Z
 SUMMARY:AWS User Group Jakarta x Commvault: Race to Recover: Mission Earth
@@ -15,15 +15,37 @@ URL:https://www.meetup.com/aws-ug-jakarta/events/317465233/
 DESCRIPTION:https://www.meetup.com/aws-ug-jakarta/events/317465233/
 END:VEVENT
 BEGIN:VEVENT
-UID:evt-gyknpZXrOtqGtGr@events.lu.ma@kapan
-DTSTAMP:20261206T124902Z
+UID:luma-evt-gyknpZXrOtqGtGr@kapan
+DTSTAMP:20261208T124343Z
 DTSTART:20261212T070000Z
 DTEND:20261212T100000Z
 SUMMARY:PythonID Jakarta December 2026 Meetup
-LOCATION:Cozwin coffee & ice cream Jalan Bekasi I no 9\, jakarta timur\, 
- jatinegara\, RT.7/RW.2\, Rw. Bunga\, Kecamatan Jatinegara\, Kota Jakarta
-  Timur\, Daerah Khusus Ibukota Jakarta 13350\, Indonesia
+LOCATION:Cozwin coffee & ice cream
 URL:https://lu.ma/unr7xdpf
 DESCRIPTION:https://lu.ma/unr7xdpf
+END:VEVENT
+BEGIN:VEVENT
+UID:luma-evt-vhYK7bnqcwHfRId@kapan
+DTSTAMP:20261208T124343Z
+DTSTART:20261215T033000Z
+DTEND:20261215T080000Z
+SUMMARY:IT Developer Community Workshop: Alibaba Cloud Tech Talk & Mini H
+ ackathon
+LOCATION:Treasury Office Tower
+URL:https://lu.ma/oj894t5q
+DESCRIPTION:https://lu.ma/oj894t5q
+END:VEVENT
+BEGIN:VEVENT
+UID:evt-f1jGQA5QF6XNEUp@events.lu.ma@kapan
+DTSTAMP:20261208T124343Z
+DTSTART:20261215T070000Z
+DTEND:20261215T090000Z
+SUMMARY:FROM BUSINESS DATA TO BUSINESS ACTION.
+LOCATION:Treasury Office Tower\, Gedung Treasury Tower \, Kawasan Distric
+ t 8 LOT 28\, SCBD\, Jl. Tulodong Atas 2 No.28\, RT.5/RW.3\, Senayan\, Ke
+ c. Kby. Baru\, Kota Jakarta Selatan\, Daerah Khusus Ibukota Jakarta 1219
+ 0\, Indonesia
+URL:https://lu.ma/bk0l0mee
+DESCRIPTION:https://lu.ma/bk0l0mee
 END:VEVENT
 END:VCALENDAR

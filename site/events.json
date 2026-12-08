@@ -1,7 +1,7 @@
 {
  "app": "kapan",
  "repo": "irvan-putra/kapan",
- "generated_at": "2026-12-06T12:49:02.145598Z",
+ "generated_at": "2026-12-08T12:43:43.989914Z",
  "timezone": "Asia/Jakarta",
  "window_days": 90,
  "cities": [
@@ -15,181 +15,191 @@
    "name": "luma jakarta city page",
    "page_url": "https://lu.ma/jakarta",
    "feed_url": "https://lu.ma/jakarta",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
-   "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z",
-   "calendars_found": 3
+   "count": 2,
+   "last_success_at": "2026-12-08T12:43:43.989914Z",
+   "calendars_found": 5
   },
   {
    "id": "luma-cal-cal-0mY59kiyIHcP3Cx",
    "name": "The Reader's Trail Activation",
    "page_url": "https://lu.ma/calendar/cal-0mY59kiyIHcP3Cx",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-0mY59kiyIHcP3Cx",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "luma-cal-cal-H0SGDeMJ0U7BhYg",
-   "name": "Komunitas Python Indonesia",
+   "name": "luma community calendar U7BhYg",
    "page_url": "https://lu.ma/calendar/cal-H0SGDeMJ0U7BhYg",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-H0SGDeMJ0U7BhYg",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "luma-cal-cal-RPBCHWYVcd9gCWK",
    "name": "luma community calendar d9gCWK",
    "page_url": "https://lu.ma/calendar/cal-RPBCHWYVcd9gCWK",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-RPBCHWYVcd9gCWK",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "luma-cal-cal-vQha8UpLvx2pwFv",
    "name": "luma community calendar x2pwFv",
    "page_url": "https://lu.ma/calendar/cal-vQha8UpLvx2pwFv",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-vQha8UpLvx2pwFv",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
+  },
+  {
+   "id": "luma-cal-cal-voSSwwLPSpm5LRL",
+   "name": "Alibaba Cloud Indonesia",
+   "page_url": "https://lu.ma/calendar/cal-voSSwwLPSpm5LRL",
+   "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-voSSwwLPSpm5LRL",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
+   "ok": true,
+   "count": 2,
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "luma-cal-cal-yrYsEKDQ91hPMWy",
    "name": "Build Club",
    "page_url": "https://lu.ma/calendar/cal-yrYsEKDQ91hPMWy",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-yrYsEKDQ91hPMWy",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
-   "count": 8,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "count": 10,
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-aws-ug-jakarta",
    "name": "aws ug jakarta",
    "page_url": "https://www.meetup.com/aws-ug-jakarta/",
    "feed_url": "https://www.meetup.com/aws-ug-jakarta/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-owasp-jakarta-chapter",
    "name": "owasp jakarta chapter",
    "page_url": "https://www.meetup.com/owasp-jakarta-chapter/",
    "feed_url": "https://www.meetup.com/owasp-jakarta-chapter/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-gdg-jakarta",
    "name": "gdg jakarta",
    "page_url": "https://www.meetup.com/gdg-jakarta/",
    "feed_url": "https://www.meetup.com/gdg-jakarta/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-flutter-jakarta",
    "name": "flutter jakarta",
    "page_url": "https://www.meetup.com/flutter-jakarta/",
    "feed_url": "https://www.meetup.com/flutter-jakarta/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-jakarta-node-js-meetup",
    "name": "jakarta node js meetup",
    "page_url": "https://www.meetup.com/jakarta-node-js-meetup/",
    "feed_url": "https://www.meetup.com/jakarta-node-js-meetup/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-jakartas-linux-open-source-software-meetup-group",
    "name": "jakartas linux open source software meetup group",
    "page_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/",
    "feed_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-python-id",
    "name": "python id",
    "page_url": "https://www.meetup.com/python-id/",
    "feed_url": "https://www.meetup.com/python-id/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-gdg-jogjakarta",
    "name": "gdg jogjakarta",
    "page_url": "https://www.meetup.com/gdg-jogjakarta/",
    "feed_url": "https://www.meetup.com/gdg-jogjakarta/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-aws-user-group-jogja",
    "name": "aws user group jogja",
    "page_url": "https://www.meetup.com/aws-user-group-jogja/",
    "feed_url": "https://www.meetup.com/aws-user-group-jogja/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-aws-sbg-at-university-of-amikom-yogyakarta",
    "name": "aws sbg at university of amikom yogyakarta",
    "page_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/",
    "feed_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-yogyakarta-wordpress-meetup",
    "name": "yogyakarta wordpress meetup",
    "page_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/",
    "feed_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "meetup-stacks-indonesia",
    "name": "stacks indonesia",
    "page_url": "https://www.meetup.com/stacks-indonesia/",
    "feed_url": "https://www.meetup.com/stacks-indonesia/events/ical/",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "gdg-gdg-jakarta",
@@ -197,10 +207,10 @@
    "name": "gdg jakarta",
    "page_url": "https://gdg.community.dev/gdg-jakarta/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/642/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   },
   {
    "id": "gdg-gdg-jogjakarta",
@@ -208,10 +218,10 @@
    "name": "gdg jogjakarta",
    "page_url": "https://gdg.community.dev/gdg-jogjakarta/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/577/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-06T12:49:02.145598Z",
+   "fetched_at": "2026-12-08T12:43:43.989914Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-06T12:49:02.145598Z"
+   "last_success_at": "2026-12-08T12:43:43.989914Z"
   }
  ],
  "events": [
@@ -237,15 +247,49 @@
    "end": "2026-12-12T10:00:00Z",
    "city": "jakarta",
    "online": false,
-   "venue": "Cozwin coffee & ice cream Jalan Bekasi I no 9, jakarta timur, jatinegara, RT.7/RW.2, Rw. Bunga, Kecamatan Jatinegara, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13350, Indonesia",
+   "venue": "Cozwin coffee & ice cream",
    "url": "https://lu.ma/unr7xdpf",
    "source": "luma",
-   "organizer": "Komunitas Python Indonesia",
-   "uid": "evt-gyknpZXrOtqGtGr@events.lu.ma",
+   "organizer": null,
+   "uid": "luma-evt-gyknpZXrOtqGtGr",
+   "source_id": "luma-city-jakarta",
+   "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg",
+   "also_on": [
+    "https://lu.ma/calendar/cal-H0SGDeMJ0U7BhYg"
+   ]
+  },
+  {
+   "title": "IT Developer Community Workshop: Alibaba Cloud Tech Talk & Mini Hackathon",
+   "start": "2026-12-15T03:30:00Z",
+   "end": "2026-12-15T08:00:00Z",
+   "city": "jakarta",
+   "online": false,
+   "venue": "Treasury Office Tower",
+   "url": "https://lu.ma/oj894t5q",
+   "source": "luma",
+   "organizer": "Alibaba Cloud Indonesia",
+   "uid": "luma-evt-vhYK7bnqcwHfRId",
+   "source_id": "luma-city-jakarta",
+   "poster": "https://images.lumacdn.com/uploads/6e/108ea0f8-2e4c-41cd-a390-284b82de65a2.png",
+   "also_on": [
+    "https://lu.ma/calendar/cal-voSSwwLPSpm5LRL"
+   ]
+  },
+  {
+   "title": "FROM BUSINESS DATA TO BUSINESS ACTION.",
+   "start": "2026-12-15T07:00:00Z",
+   "end": "2026-12-15T09:00:00Z",
+   "city": "jakarta",
+   "online": false,
+   "venue": "Treasury Office Tower, Gedung Treasury Tower , Kawasan District 8 LOT 28, SCBD, Jl. Tulodong Atas 2 No.28, RT.5/RW.3, Senayan, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12190, Indonesia",
+   "url": "https://lu.ma/bk0l0mee",
+   "source": "luma",
+   "organizer": "Alibaba Cloud Indonesia",
+   "uid": "evt-f1jGQA5QF6XNEUp@events.lu.ma",
    "venue_tbd": false,
-   "source_id": "luma-cal-cal-H0SGDeMJ0U7BhYg",
+   "source_id": "luma-cal-cal-voSSwwLPSpm5LRL",
    "recurring": false,
-   "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg"
+   "poster": "https://images.lumacdn.com/uploads/3c/ddc69b85-019c-4217-a8b4-411543708b26.png"
   }
  ]
 }
