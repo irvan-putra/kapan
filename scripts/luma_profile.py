@@ -31,17 +31,30 @@ def main():
         text = re.sub(r"\s+", " ", text).strip()
         digest = hashlib.sha256(text.encode()).hexdigest()
         prev = old.get("content_sha256")
+        m = re.search(r"(\d+) Hosted (\d+) Attended", text)
+        counters = {"hosted": int(m.group(1)), "attended": int(m.group(2))} if m else None
+        rest = re.sub(r"\d+ Hosted \d+ Attended", "", text)
+        old_text = old.get("content_text")
+        old_rest = re.sub(r"\d+ Hosted \d+ Attended", "", old_text) if old_text else None
         if prev is None:
             status, note = "ok", "baseline recorded"
-        elif prev != digest:
-            status, note = "changed", "public profile content changed since last run"
-        else:
+        elif prev == digest:
             status, note = "ok", "unchanged"
+        elif old_text is None:
+            status, note = "changed", "public profile content changed since last run (no stored text to diff)"
+        elif old_rest == rest:
+            # only the Hosted/Attended counters moved: cosmetic, not a content change
+            status, note = "ok", "counters only: %s -> %s" % (old.get("counters"), counters)
+        else:
+            status, note = "changed", "profile text changed beyond counters; see content_text and previous_text"
         data = {"check": "luma-profile", "ran_at": now.isoformat(timespec="seconds"),
                 "status": status, "http_status": http_status,
                 "content_sha256": digest, "content_note": note,
+                "content_text": text, "counters": counters,
                 "expected_interval_hours": 24,
                 "note": "Public profile only. The signed-in registrations list is an agent-side check, deliberately not in CI."}
+        if status == "changed" and old_text:
+            data["previous_text"] = old_text
         code = 0
     except Exception as e:
         data = {"check": "luma-profile", "ran_at": now.isoformat(timespec="seconds"),
