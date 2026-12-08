@@ -44,6 +44,12 @@ moviegoer entries are tracked in `sources.json`: cinema chains (xxi, cgv, cinepo
 
 edit `sources.json` (add a meetup group slug, a luma calendar id, or a film entry with its source page) and open a pull request.
 
+## roadmap
+
+ideas, not built yet.
+
+- **event-day countdown pill (idea).** on the day of a countdown the user cares about, an android 16 live update (promoted ongoing notification) shows the hours left as the status-bar chip, with an action that opens the event in kapan. it appears only on the event day - a weeks-long pill would be a re-engagement ping, which live updates are not for - and clears when the event starts. below android 16 it degrades to a normal ongoing notification. background: [continue reading pill](https://vanipy.com/kaji/continue-reading-pill/). nothing built.
+
 ## license
 
 agpl-3.0. see LICENSE.
