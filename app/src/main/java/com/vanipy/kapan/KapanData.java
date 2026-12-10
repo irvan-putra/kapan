@@ -37,6 +37,8 @@ public final class KapanData {
     private static final String PREFS = "kapan";
     private static final String KEY_FETCHED = "fetched_at";
     private static final String KEY_MARKED = "marked_uids";
+    private static final String KEY_ETAG = "etag_";
+    private static final String KEY_MODIFIED = "modified_";
 
     public static final class Item {
         public String uid = "";
@@ -174,31 +176,61 @@ public final class KapanData {
     /** Download both listings into the cache. Returns an error text or null. */
     public static String fetch(Context ctx) {
         String err = null;
-        err = download(EVENTS_URL, new File(ctx.getFilesDir(), "events.json"));
-        String err2 = download(FILMS_URL, new File(ctx.getFilesDir(), "films.json"));
+        err = download(ctx, EVENTS_URL, new File(ctx.getFilesDir(), "events.json"));
+        String err2 = download(ctx, FILMS_URL, new File(ctx.getFilesDir(), "films.json"));
         if (err == null) err = err2;
         // care picks are optional: a failed download keeps the previous cache
-        download(CARE_URL, new File(ctx.getFilesDir(), "care.json"));
+        download(ctx, CARE_URL, new File(ctx.getFilesDir(), "care.json"));
         if (err == null) {
             prefs(ctx).edit().putLong(KEY_FETCHED, System.currentTimeMillis()).apply();
         }
         return err;
     }
 
-    private static String download(String url, File dest) {
+    /**
+     * Headers that make a download conditional, or null when there is nothing to
+     * ask about: the ETag when the server gave one, the date only without it, and
+     * never when there is no cached copy to fall back on.
+     */
+    static String[] conditional(String etag, String lastModified, boolean haveCopy) {
+        if (!haveCopy) return null;
+        if (etag != null && !etag.isEmpty()) return new String[]{"If-None-Match", etag};
+        if (lastModified != null && !lastModified.isEmpty()) {
+            return new String[]{"If-Modified-Since", lastModified};
+        }
+        return null;
+    }
+
+    /**
+     * One listing. A 304 keeps the cached copy and counts as success: the bytes
+     * on the phone are already the current ones, so nothing is downloaded again
+     * (his review choice 2026-12-11: cache unchanged feed data).
+     */
+    private static String download(Context ctx, String url, File dest) {
         HttpURLConnection c = null;
         try {
+            String name = dest.getName();
+            boolean haveCopy = dest.isFile() && dest.length() > 0;
             c = (HttpURLConnection) new URL(url).openConnection();
             c.setConnectTimeout(15_000);
             c.setReadTimeout(15_000);
             c.setRequestProperty("User-Agent", "kapan-android/0.1 (" + url + ")");
-            if (c.getResponseCode() != 200) return "http " + c.getResponseCode();
+            String[] cond = conditional(prefs(ctx).getString(KEY_ETAG + name, ""),
+                    prefs(ctx).getString(KEY_MODIFIED + name, ""), haveCopy);
+            if (cond != null) c.setRequestProperty(cond[0], cond[1]);
+            int code = c.getResponseCode();
+            if (code == HttpURLConnection.HTTP_NOT_MODIFIED && haveCopy) return null;
+            if (code != 200) return "http " + code;
             try (InputStream in = c.getInputStream();
                  FileOutputStream out = new FileOutputStream(dest)) {
                 byte[] buf = new byte[8192];
                 int n;
                 while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
             }
+            prefs(ctx).edit()
+                    .putString(KEY_ETAG + name, c.getHeaderField("ETag"))
+                    .putString(KEY_MODIFIED + name, c.getHeaderField("Last-Modified"))
+                    .apply();
             return null;
         } catch (IOException e) {
             return e.getClass().getSimpleName();
