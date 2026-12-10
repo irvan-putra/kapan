@@ -34,15 +34,103 @@ OTHER_CITY_RE = re.compile(r"\b(bali|denpasar|bandung|surabaya|semarang|medan|ma
 
 _http_count = 0
 
+CACHE_DIR = ROOT / "cache"
+VALIDATORS_PATH = CACHE_DIR / "conditional.json"   # url -> etag / last-modified (+ calendars seen on a city page)
+ENRICH_PATH = CACHE_DIR / "enrichment.json"        # url -> poster lookup, found or not
+VALIDATOR_TTL_DAYS = 60
+ENRICH_TTL_DAYS = 30
 
-def http_get(url, accept="*/*"):
+_validators = {}
+_enrichment = {}
+
+
+class Throttled(Exception):
+    """A source asked us to slow down. The run stops instead of retrying."""
+
+
+class NotModified(Exception):
+    """The server confirmed the copy from the last run is still current (HTTP 304)."""
+
+
+def _when(value):
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def load_caches():
+    global _validators, _enrichment
+    _validators = _read_cache(VALIDATORS_PATH)
+    _enrichment = _read_cache(ENRICH_PATH)
+
+
+def _read_cache(path):
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_caches():
+    """Persist the request caches, dropping entries no recent run needed.
+
+    They live in `cache/` and are committed by the refresh workflow, so the next
+    refresh revalidates instead of refetching."""
+    def prune(records, days):
+        kept = {}
+        for key, rec in records.items():
+            if not isinstance(rec, dict):
+                continue
+            when = _when(rec.get("checked_at"))
+            if when is None or (NOW - when).days <= days:
+                kept[key] = rec
+        return kept
+    CACHE_DIR.mkdir(exist_ok=True)
+    VALIDATORS_PATH.write_text(json.dumps(prune(_validators, VALIDATOR_TTL_DAYS),
+                                          indent=1, sort_keys=True))
+    ENRICH_PATH.write_text(json.dumps(prune(_enrichment, ENRICH_TTL_DAYS),
+                                      indent=1, sort_keys=True))
+
+
+def http_get(url, accept="*/*", conditional=False):
+    """GET a url as text.
+
+    conditional=True revalidates what the last run stored for this url (ETag /
+    Last-Modified) and raises NotModified when the server says nothing changed.
+    A 429, or a 403/503 carrying a rate-limit hint, raises Throttled: the run
+    stops rather than retry against a site that asked us to back off."""
     global _http_count
     if _http_count >= MAX_HTTP:
         raise RuntimeError("request budget exhausted")
     _http_count += 1
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+    headers = {"User-Agent": UA, "Accept": accept}
+    stored = _validators.get(url) or {}
+    if conditional and stored:
+        if stored.get("etag"):
+            headers["If-None-Match"] = stored["etag"]
+        if stored.get("last_modified"):
+            headers["If-Modified-Since"] = stored["last_modified"]
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read().decode("utf-8", "replace")
+            if conditional:
+                _validators[url] = dict(stored, etag=r.headers.get("ETag"),
+                                        last_modified=r.headers.get("Last-Modified"),
+                                        checked_at=iso(NOW))
+            return body
+    except urllib.error.HTTPError as e:
+        if e.code == 304 and conditional:
+            _validators[url] = dict(stored, checked_at=iso(NOW))
+            raise NotModified(url) from None
+        retry_after = e.headers.get("Retry-After") if e.headers else None
+        remaining = e.headers.get("X-RateLimit-Remaining") if e.headers else None
+        if e.code == 429 or (e.code in (403, 503) and (retry_after or remaining == "0")):
+            raise Throttled(f"HTTP {e.code} from {url}"
+                            + (f", retry after {retry_after}" if retry_after else "")) from None
+        raise
 
 
 def iso(dt):
@@ -50,26 +138,39 @@ def iso(dt):
 
 
 def fetch_og_image(url):
-    """Best-effort poster: the og:image of the organizer's own event page."""
+    """Best-effort poster: the og:image of the organizer's own event page.
+
+    A lookup is remembered for ENRICH_TTL_DAYS, including a page that turned out
+    to have no og:image, so a later refresh does not ask the same page again for
+    nothing. Only a page we actually read is remembered; a failed read is not.
+    """
+    cached = _enrichment.get(url) or {}
+    when = _when(cached.get("checked_at"))
+    if "poster" in cached and when and (NOW - when).days <= ENRICH_TTL_DAYS:
+        return cached["poster"]
     try:
         text = http_get(url, "text/html")
+    except Throttled:
+        raise
     except Exception:
         return None
+    poster = None
     m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', text)
     if not m:
         m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', text)
-    if not m:
-        return None
-    u = m.group(1).strip().replace("&amp;", "&")
-    if u.startswith("https://"):
-        return u
-    return None
+    if m:
+        u = m.group(1).strip().replace("&amp;", "&")
+        poster = u if u.startswith("https://") else None
+    _enrichment[url] = {"poster": poster, "checked_at": iso(NOW)}
+    return poster
 
 
 def fetch_luma_page_event(url):
     """Public Luma event page -> facts from its embedded __NEXT_DATA__."""
     try:
         text = http_get(url, "text/html")
+    except Throttled:
+        raise
     except Exception:
         return None
     m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', text, re.S)
@@ -105,13 +206,24 @@ def fetch_luma_page_event(url):
 
 
 def fetch_luma_event(api_id):
-    """Poster + real event page for a Luma ICS event (feeds carry no URL/image)."""
+    """Poster + real event page for a Luma ICS event (feeds carry no URL/image).
+
+    Cached per api_id for ENRICH_TTL_DAYS, like the og:image lookups."""
+    key = f"luma-event:{api_id}"
+    cached = _enrichment.get(key) or {}
+    when = _when(cached.get("checked_at"))
+    if "poster" in cached and when and (NOW - when).days <= ENRICH_TTL_DAYS:
+        return cached["poster"], cached.get("event_url")
     try:
         d = json.loads(http_get(f"https://api.lu.ma/event/get?event_api_id={api_id}",
                                 "application/json"))
         ev = d.get("event", {})
         slug = ev.get("url")
-        return ev.get("cover_url"), (f"https://lu.ma/{slug}" if slug else None)
+        poster, event_url = ev.get("cover_url"), (f"https://lu.ma/{slug}" if slug else None)
+        _enrichment[key] = {"poster": poster, "event_url": event_url, "checked_at": iso(NOW)}
+        return poster, event_url
+    except Throttled:
+        raise
     except Exception:
         return None, None
 
@@ -258,14 +370,19 @@ def is_dev_event(title, description, keywords):
 
 # ---------------- sources ----------------
 
-def fetch_luma_city(slug, city_id, cfg, source_log):
-    """City discover page: events embedded in __NEXT_DATA__, plus calendar ids."""
+def fetch_luma_city(slug, city_id, cfg, source_log, prev):
+    """City discover page: events embedded in __NEXT_DATA__, plus calendar ids.
+
+    Revalidated conditionally; a 304 keeps the previous run's events for this
+    source (and the calendars discovered on that page, remembered in the cache)
+    instead of refetching a page that has not changed.
+    """
     page_url = f"https://lu.ma/{slug}"
     log = {"id": f"luma-city-{slug}", "type": "luma-city", "name": f"luma {slug} city page",
            "page_url": page_url, "feed_url": page_url, "fetched_at": iso(NOW)}
     events, calendars = [], {}
     try:
-        text = http_get(page_url, "text/html")
+        text = http_get(page_url, "text/html", conditional=True)
         m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', text, re.S)
         if not m:
             raise RuntimeError("no __NEXT_DATA__ on page (site layout changed)")
@@ -307,6 +424,17 @@ def fetch_luma_city(slug, city_id, cfg, source_log):
             })
         log.update(ok=True, count=len(events), last_success_at=iso(NOW))
         log["calendars_found"] = len(calendars)
+        _validators.setdefault(page_url, {})["calendars"] = calendars
+    except NotModified:
+        kept = [dict(ev) for ev in prev if ev.get("source_id") == f"luma-city-{slug}"]
+        for ev in kept:
+            ev.pop("stale", None)
+        events = kept
+        calendars = dict((_validators.get(page_url) or {}).get("calendars") or {})
+        log.update(ok=True, count=len(events), last_success_at=iso(NOW), not_modified=True)
+        log["calendars_found"] = len(calendars)
+    except Throttled:
+        raise
     except Exception as e:
         log.update(ok=False, count=0, error=f"{type(e).__name__}: {e}")
     source_log.append(log)
@@ -319,7 +447,7 @@ def fetch_ics_feed(feed_url, source_id, name, page_url, source_log, prev,
            "fetched_at": iso(NOW)}
     events = []
     try:
-        text = http_get(feed_url, "text/calendar")
+        text = http_get(feed_url, "text/calendar", conditional=True)
         if "BEGIN:VCALENDAR" not in text:
             raise RuntimeError("response is not a calendar feed")
         window_end = NOW + timedelta(days=WINDOW_DAYS)
@@ -356,6 +484,14 @@ def fetch_ics_feed(feed_url, source_id, name, page_url, source_log, prev,
                     "recurring": bool(raw.get("rrule")),
                 })
         log.update(ok=True, count=len(events), last_success_at=iso(NOW))
+    except NotModified:
+        kept = [dict(ev) for ev in prev if ev.get("source_id") == source_id]
+        for ev in kept:
+            ev.pop("stale", None)
+        events = kept
+        log.update(ok=True, count=len(events), last_success_at=iso(NOW), not_modified=True)
+    except Throttled:
+        raise
     except Exception as e:
         log.update(ok=False, count=0, error=f"{type(e).__name__}: {e}")
         if prev:
@@ -380,7 +516,7 @@ def fetch_gdg_chapter(slug, source_log, prev, cfg):
            "page_url": page_url, "feed_url": page_url, "fetched_at": iso(NOW)}
     events = []
     try:
-        text = http_get(page_url, "text/html")
+        text = http_get(page_url, "text/html", conditional=True)
         m = re.search(r"event_slim/for_chapter/(\d+)", text)
         if not m:
             raise RuntimeError("chapter id not found on page")
@@ -440,6 +576,14 @@ def fetch_gdg_chapter(slug, source_log, prev, cfg):
                 "poster": ev.get("picture") if ev.get("picture") and "DefaultEventThumbnail" not in ev.get("picture") else None,
             })
         log.update(ok=True, count=len(events), last_success_at=iso(NOW))
+    except NotModified:
+        kept = [dict(ev) for ev in prev if ev.get("source_id") == source_id]
+        for ev in kept:
+            ev.pop("stale", None)
+        events = kept
+        log.update(ok=True, count=len(events), last_success_at=iso(NOW), not_modified=True)
+    except Throttled:
+        raise
     except Exception as e:
         log.update(ok=False, count=0, error=f"{type(e).__name__}: {e}")
         kept = [ev for ev in prev if ev.get("source_id") == source_id]
@@ -635,7 +779,7 @@ def main():
     luma_calendars = {c["id"]: c["name"] for c in cfg.get("luma_calendars", [])}
     for cid, c in cfg["cities"].items():
         if c.get("luma_city_slug"):
-            evs, cals = fetch_luma_city(c["luma_city_slug"], cid, cfg, source_log)
+            evs, cals = fetch_luma_city(c["luma_city_slug"], cid, cfg, source_log, prev_events)
             all_events.extend(evs)
             luma_calendars.update(cals)
     # 2. Luma calendar feeds (keyword filtered, city from venue text)
@@ -742,6 +886,24 @@ def main():
     SITE.mkdir(exist_ok=True)
     old_events_path.write_text(json.dumps(out, indent=1, ensure_ascii=False))
 
+    render_site(cfg, out, films_out, care_out)
+
+    ok = sum(1 for s in source_log if s.get("ok"))
+    print(f"{len(final)} events ({posters} with posters), {len(films)} films, {len(care_items)} care items, {ok}/{len(source_log)} sources ok, {_http_count} requests")
+    for s in source_log:
+        flag = "ok" if s.get("ok") else f"FAIL {s.get('error')}"
+        print(f"  {s['id']}: {flag}, {s.get('count')} events" + (f" (kept {s['kept_stale']} stale)" if s.get("kept_stale") else ""))
+
+
+def render_site(cfg, out, films_out, care_out):
+    """Write site/events.ics and the static pages from already-built data.
+
+    No network here, so this is also the offline build used after a template or
+    script change (`python3 scripts/fetch.py --render-only`)."""
+    final = out["events"]
+    # stamp from the data's own refresh time, so re-rendering unchanged data is
+    # byte-identical and does not churn the file
+    dtstamp = (_when(out.get("generated_at")) or NOW).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     # combined ICS
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{APP_NAME}//events//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{APP_NAME} dev events",
@@ -759,7 +921,7 @@ def main():
     for ev in final:
         dtstart = datetime.fromisoformat(ev["start"].replace("Z", "+00:00")).strftime("%Y%m%dT%H%M%SZ")
         lines += ["BEGIN:VEVENT", f"UID:{ev['uid']}@{APP_NAME}",
-                  f"DTSTAMP:{NOW.strftime('%Y%m%dT%H%M%SZ')}", f"DTSTART:{dtstart}"]
+                  f"DTSTAMP:{dtstamp}", f"DTSTART:{dtstart}"]
         if ev.get("end"):
             lines.append("DTEND:" + datetime.fromisoformat(ev["end"].replace("Z", "+00:00")).strftime("%Y%m%dT%H%M%SZ"))
         lines.append(f"SUMMARY:{esc(ev['title'])}")
@@ -795,13 +957,27 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page)
 
-    ok = sum(1 for s in source_log if s.get("ok"))
-    print(f"{len(final)} events ({posters} with posters), {len(films)} films, {len(care_items)} care items, {ok}/{len(source_log)} sources ok, {_http_count} requests")
-    for s in source_log:
-        flag = "ok" if s.get("ok") else f"FAIL {s.get('error')}"
-        print(f"  {s['id']}: {flag}, {s.get('count')} events" + (f" (kept {s['kept_stale']} stale)" if s.get("kept_stale") else ""))
+
+def render_only():
+    """Re-render the committed data without fetching anything."""
+    cfg = json.loads((ROOT / "sources.json").read_text())
+    out = json.loads((SITE / "events.json").read_text())
+    films_out = json.loads((SITE / "films.json").read_text())
+    care_out = json.loads((SITE / "care.json").read_text())
+    render_site(cfg, out, films_out, care_out)
+    print(f"rendered {len(out['events'])} events from committed data, no network")
 
 
 prev_last = {}
 if __name__ == "__main__":
-    main()
+    if "--render-only" in sys.argv[1:]:
+        render_only()
+    else:
+        load_caches()
+        try:
+            main()
+        except Throttled as e:
+            save_caches()
+            print(f"stopped on a throttle, nothing refreshed: {e}")
+            sys.exit(3)
+        save_caches()

@@ -1,6 +1,8 @@
-"""Daily watch of the owner's public Luma profile for hosted-event changes.
+"""Manual check of the owner's public Luma profile for hosted-event changes.
 
-Moved from saksi's luma-public check (2026-12-01). Fetches the public page,
+Moved from saksi's luma-public check (2026-12-01); manual-only since
+2026-12-10, because the daily cron asked lu.ma for a page that rarely changes.
+Run it from the luma-profile workflow's Actions tab. Fetches the public page,
 hashes its visible text and compares against the previous run. The signed-in
 registrations list stays an agent-side check, deliberately not in CI.
 Standard library only.
@@ -51,7 +53,8 @@ def main():
                 "status": status, "http_status": http_status,
                 "content_sha256": digest, "content_note": note,
                 "content_text": text, "counters": counters,
-                "expected_interval_hours": 24,
+                "expected_interval_hours": None,
+                "cadence": "manual (workflow_dispatch only)",
                 "note": "Public profile only. The signed-in registrations list is an agent-side check, deliberately not in CI."}
         if status == "changed" and old_text:
             data["previous_text"] = old_text
@@ -59,7 +62,8 @@ def main():
     except Exception as e:
         data = {"check": "luma-profile", "ran_at": now.isoformat(timespec="seconds"),
                 "status": "failed", "error": type(e).__name__,
-                "expected_interval_hours": 24}
+                "expected_interval_hours": None,
+                "cadence": "manual (workflow_dispatch only)"}
         if old.get("content_sha256"):
             data["content_sha256"] = old["content_sha256"]
         code = 1

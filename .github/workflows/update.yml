@@ -1,11 +1,18 @@
 name: update events
+# Monthly refresh of the listings. Since 2026-12-10 a push no longer triggers a
+# refresh: editing a script used to hit lu.ma, meetup and gdg with a full scrape.
+# A push now runs the offline build (build.yml) instead, and this job runs on its
+# monthly schedule or by hand.
+#
+# The refresh revalidates what the last run stored (cache/conditional.json:
+# ETag / Last-Modified), so an unchanged feed answers 304 and costs no scrape.
+# Poster lookups are remembered in cache/enrichment.json, including pages with no
+# poster, so they are not asked again every month. A throttle (429, or a 403/503
+# with a rate-limit hint) stops the run instead of retrying.
 on:
   schedule:
     - cron: "23 0 1 * *"   # monthly; github may delay scheduled runs
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [sources.json, scripts/**, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -31,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/events.json site/events.ics site/films.json site/care.json site/index.html site/jakarta/index.html site/jogja/index.html
+          git add site/events.json site/events.ics site/films.json site/care.json site/index.html site/jakarta/index.html site/jogja/index.html cache
           git diff --cached --quiet || git commit -m "refresh events"
           git push
       - uses: actions/configure-pages@v5

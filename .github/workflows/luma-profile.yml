@@ -1,11 +1,10 @@
 name: luma-profile
-# Daily watch of the owner's public Luma profile (hosted events), moved from
-# saksi on 2026-12-01 at his ask. Separate from update.yml's monthly listing
-# refresh, which stays monthly. A red run means the page read failed;
-# a content change shows as status "changed" in site/luma-profile.json.
+# Check of the owner's public Luma profile (hosted events), moved from saksi on
+# 2026-12-01 at his ask. Manual-only since 2026-12-10: the daily cron asked
+# lu.ma for a page that rarely changes, so it now runs only when started from
+# the Actions tab. A red run means the page read failed; a content change shows
+# as status "changed" in site/luma-profile.json.
 on:
-  schedule:
-    - cron: '0 3 * * *'   # 10:00 WIB; github may delay scheduled runs
   workflow_dispatch:
 permissions:
   contents: write

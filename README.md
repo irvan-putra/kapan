@@ -10,8 +10,9 @@ android app (APK + home-screen widget): [latest release](https://github.com/irva
 
 ## how it works
 
-- a github actions job runs monthly (and on demand); github may delay scheduled runs, so events can be up to a month stale unless refreshed manually
-- a second job runs daily: it watches the owner's public luma profile (https://luma.com/user/irvanipy) for hosted-event changes and commits the result to `site/luma-profile.json`; the signed-in registrations list stays an agent-side check, not CI. this watch moved here from saksi on 2026-12-01
+- a github actions job refreshes the listings monthly (and on demand); github may delay scheduled runs, so events can be up to a month stale unless refreshed manually. it revalidates what the last run stored (etag / last-modified) and keeps poster lookups cached, so an unchanged source costs one conditional request, and a throttle stops the run instead of retrying
+- a change to `scripts/` or `sources.json` builds the page offline from the committed data (`python3 scripts/fetch.py --render-only`); no external requests, so editing a script never scrapes the sources
+- the public luma profile check (https://luma.com/user/irvanipy, `site/luma-profile.json`) is manual-only: start it from the workflow's actions tab when a hosted-event check is wanted. it used to run daily until 2026-12-10; the signed-in registrations list stays an agent-side check, not CI. this watch moved here from saksi on 2026-12-01
 - `scripts/fetch.py` (python, standard library only) reads `sources.json`, fetches each source, and rewrites `site/events.json`, `site/films.json`, `site/care.json`, `site/events.ics` and the static pages
 - github pages serves `site/` - fully static, no server, no keys, no accounts
 - your countdowns (picked by instinct, an ai assistant, from what it knows - hosted/going events from `care.events`, films flagged `care` - plus on-device i'm-going stars) tick above the list; the next event/film countdown sits above the list too; the tab choice sticks (url hash + saved preference)
