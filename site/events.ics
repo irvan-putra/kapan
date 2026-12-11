@@ -153,6 +153,17 @@ DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-bandung-p
  resents-devfest-bandung-2026-tech-meets-human/
 END:VEVENT
 BEGIN:VEVENT
+UID:curated-bancakanjogjadevs2026-2026-12-19@kapan
+DTSTAMP:20261211T035322Z
+DTSTART:20261219T020000Z
+DTEND:20261219T100000Z
+SUMMARY:Bancakan JogjaDevs 2026
+LOCATION:Universitas Teknologi Yogyakarta\, Jl. Siliwangi\, Jombor Lor\, 
+ Sleman
+URL:https://luma.com/y99gl57s
+DESCRIPTION:https://luma.com/y99gl57s
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-codexcommunityonlinemeetup-2026-12-19@kapan
 DTSTAMP:20261211T035322Z
 DTSTART:20261219T090000Z
