@@ -24,6 +24,10 @@ developer events come from public, keyless feeds:
 - **luma**: the jakarta city discover page (https://lu.ma/jakarta) plus the public ical feed of every calendar that appears there. luma has no jogja city page, so jogja coverage comes from other sources.
 - **meetup**: each group's public ical feed (`https://www.meetup.com/<group>/events/ical/`), for a chosen list of jakarta and jogja developer groups in `sources.json`.
 - **gdg**: chapter pages on gdg.community.dev.
+- **hand-checked entries**: a community that publishes only on telegram or its own site
+  (the jktlug coffee socials, the BRIN innovation expo, online hackathons) is listed from
+  `events.entries` in `sources.json`: each entry names the page its date came from and the
+  day it was checked, the same rule the film entries follow.
 
 an event is only listed when its venue or title shows jakarta or jogja, or when it is online. developer relevance is checked against the keyword list in `sources.json`.
 

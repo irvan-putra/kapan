@@ -6,17 +6,42 @@ METHOD:PUBLISH
 X-WR-CALNAME:kapan dev events
 X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
-UID:event_317465233@meetup.com@kapan
-DTSTAMP:20261208T124343Z
-DTSTART:20261209T100000Z
-DTEND:20261209T133000Z
-SUMMARY:AWS User Group Jakarta x Commvault: Race to Recover: Mission Earth
-URL:https://www.meetup.com/aws-ug-jakarta/events/317465233/
-DESCRIPTION:https://www.meetup.com/aws-ug-jakarta/events/317465233/
+UID:curated-agentstack48aiagentstoolshackathon-2026-12-11@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261211T160000Z
+DTEND:20261213T150000Z
+SUMMARY:Agent Stack 48: AI agents & tools hackathon
+LOCATION:online
+URL:https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon
+DESCRIPTION:https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-h
+ ackathon
+END:VEVENT
+BEGIN:VEVENT
+UID:gdg-devfestcloudjakarta2026-2026-12-12@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261212T020000Z
+DTEND:20261212T110000Z
+SUMMARY:DevFest Cloud Jakarta 2026
+LOCATION:fX Sudirman\, Jalan Jenderal Sudirman\, Kota Jakarta Pusat\, Jak
+ arta
+URL:https://gdg.community.dev/events/details/google-gdg-cloud-jakarta-pre
+ sents-devfest-cloud-jakarta-2026/
+DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-cloud-jak
+ arta-presents-devfest-cloud-jakarta-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-indonesiainnovationsummitexpo2026brin-2026-12-12@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261212T020000Z
+DTEND:20261213T080000Z
+SUMMARY:Indonesia Innovation Summit & Expo 2026 (BRIN)
+LOCATION:ICE BSD Hall 7-8\, BSD City (runs 10-13 dec)
+URL:https://iise-expo.id/event/visitor/
+DESCRIPTION:https://iise-expo.id/event/visitor/
 END:VEVENT
 BEGIN:VEVENT
 UID:luma-evt-gyknpZXrOtqGtGr@kapan
-DTSTAMP:20261208T124343Z
+DTSTAMP:20261211T034133Z
 DTSTART:20261212T070000Z
 DTEND:20261212T100000Z
 SUMMARY:PythonID Jakarta December 2026 Meetup
@@ -25,8 +50,42 @@ URL:https://lu.ma/unr7xdpf
 DESCRIPTION:https://lu.ma/unr7xdpf
 END:VEVENT
 BEGIN:VEVENT
+UID:curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday1-2026
+ -12-12@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261212T120000Z
+DTEND:20261212T150000Z
+SUMMARY:AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day
+  1)
+LOCATION:online
+URL:https://aipreneuracademy.id/
+DESCRIPTION:https://aipreneuracademy.id/
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-kopidaratjktlugdesember-2026-12-13@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261213T080000Z
+DTEND:20261213T110000Z
+SUMMARY:Kopi Darat JKTLUG Desember
+LOCATION:Bakoel Koffie\, Cikini
+URL:https://jktlug.id/id/meetups/2026-12-coffee-social/
+DESCRIPTION:https://jktlug.id/id/meetups/2026-12-coffee-social/
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday2-2026
+ -12-13@kapan
+DTSTAMP:20261211T034133Z
+DTSTART:20261213T120000Z
+DTEND:20261213T150000Z
+SUMMARY:AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day
+  2)
+LOCATION:online
+URL:https://aipreneuracademy.id/
+DESCRIPTION:https://aipreneuracademy.id/
+END:VEVENT
+BEGIN:VEVENT
 UID:luma-evt-vhYK7bnqcwHfRId@kapan
-DTSTAMP:20261208T124343Z
+DTSTAMP:20261211T034133Z
 DTSTART:20261215T033000Z
 DTEND:20261215T080000Z
 SUMMARY:IT Developer Community Workshop: Alibaba Cloud Tech Talk & Mini H
@@ -37,7 +96,7 @@ DESCRIPTION:https://lu.ma/oj894t5q
 END:VEVENT
 BEGIN:VEVENT
 UID:evt-f1jGQA5QF6XNEUp@events.lu.ma@kapan
-DTSTAMP:20261208T124343Z
+DTSTAMP:20261211T034133Z
 DTSTART:20261215T070000Z
 DTEND:20261215T090000Z
 SUMMARY:FROM BUSINESS DATA TO BUSINESS ACTION.
@@ -45,7 +104,7 @@ LOCATION:Treasury Office Tower\, Gedung Treasury Tower \, Kawasan Distric
  t 8 LOT 28\, SCBD\, Jl. Tulodong Atas 2 No.28\, RT.5/RW.3\, Senayan\, Ke
  c. Kby. Baru\, Kota Jakarta Selatan\, Daerah Khusus Ibukota Jakarta 1219
  0\, Indonesia
-URL:https://lu.ma/bk0l0mee
-DESCRIPTION:https://lu.ma/bk0l0mee
+URL:https://lu.ma/calendar/cal-voSSwwLPSpm5LRL
+DESCRIPTION:https://lu.ma/calendar/cal-voSSwwLPSpm5LRL
 END:VEVENT
 END:VCALENDAR

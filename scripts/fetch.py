@@ -539,7 +539,12 @@ def fetch_gdg_chapter(slug, source_log, prev, cfg):
                         jd = json.loads(ld.group(1))
                         loc = jd.get("location") or {}
                         if isinstance(loc, dict):
-                            loc_text = " ".join(str(loc.get(k) or "") for k in ("name", "address"))
+                            addr = loc.get("address")
+                            if isinstance(addr, dict):
+                                addr = ", ".join(str(addr[k]) for k in
+                                                 ("streetAddress", "addressLocality", "addressRegion")
+                                                 if addr.get(k))
+                            loc_text = ", ".join(x for x in (loc.get("name"), addr) if x)
                         start = jd.get("startDate") or start
                         end = jd.get("endDate") or end
                 except Exception:
@@ -598,6 +603,53 @@ def fetch_gdg_chapter(slug, source_log, prev, cfg):
     return events
 
 
+
+
+def load_curated_events(cfg, source_log):
+    """Curated developer events from sources.json (events.entries).
+
+    Some communities publish only on a telegram channel or their own site, so
+    there is no feed to read: the event is listed by hand, naming the page its
+    date came from and the day it was checked, the way film entries work. An
+    entry still has to be in a city kapan covers, or online, and inside the
+    listing window.
+    """
+    entries = (cfg.get("events") or {}).get("entries") or []
+    if not entries:
+        return []
+    log = {"id": "curated-events", "type": "curated",
+           "name": "curated entries (checked by hand)",
+           "page_url": f"{REPO_URL}/blob/main/sources.json", "feed_url": "",
+           "fetched_at": iso(NOW)}
+    events = []
+    for e in entries:
+        start = parse_care_dt(e.get("start"))
+        end = parse_care_dt(e.get("end"))
+        if not start:
+            continue
+        if (end or start) < NOW - timedelta(days=1):
+            continue
+        if start > NOW + timedelta(days=WINDOW_DAYS):
+            continue
+        online = bool(e.get("online"))
+        venue = None if online else (e.get("venue") or None)
+        events.append({
+            "title": e.get("title") or "",
+            "start": iso(start), "end": iso(end) if end else None,
+            "city": None if online else e.get("city"),
+            "online": online, "venue": venue,
+            "url": e.get("url") or "",
+            "source": e.get("source") or "curated",
+            "organizer": e.get("organizer"),
+            "uid": "curated-" + norm(e.get("title") or "") + "-" + iso(start)[:10],
+            "source_id": "curated-events",
+            "venue_tbd": (venue is None and not online),
+            "note": e.get("note") or "",
+            "checked": e.get("checked"),
+        })
+    log.update(ok=True, count=len(events), last_success_at=iso(NOW))
+    source_log.append(log)
+    return events
 
 
 # ---------------- films (moviegoers tab) ----------------
@@ -805,7 +857,11 @@ def main():
     for ch in cfg.get("gdg_chapters", []):
         all_events.extend(fetch_gdg_chapter(ch["slug"], source_log, prev_events, cfg))
 
-    # 5. Moviegoers tab: curated film/festival entries
+    # 5. Curated developer events: communities that publish only on telegram or
+    #    their own site (checked by hand, each names its source page)
+    all_events.extend(load_curated_events(cfg, source_log))
+
+    # 6. Moviegoers tab: curated film/festival entries
     films = load_films(cfg, prev_films)
 
     # dedupe: same normalized title + same day = same event, keep first (richest wins below)

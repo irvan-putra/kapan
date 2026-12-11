@@ -167,7 +167,7 @@ function renderDev(){
     const poster = (e.poster && /^https:\/\//.test(e.poster))
       ? `<img class="p" src="${e.poster.replace(/"/g,'')}" alt="${e.title.replace(/"/g,'&quot;')}" loading="lazy" referrerpolicy="no-referrer" onclick="event.preventDefault();event.stopPropagation();window.open(this.src,'_blank','noopener')" onerror="this.style.display='none'">`
       : '';
-    html += `<a class="ev" href="${e.url}" target="_blank" rel="noopener"><div class="b"><div class="t">${e.title}</div><div class="m">${time} wib · ${where}${e.organizer?` · ${e.organizer}`:''}${tags}</div></div>${poster}</a>`;
+    html += `<a class="ev" href="${e.url}" target="_blank" rel="noopener"><div class="b"><div class="t">${e.title}</div><div class="m">${time} wib · ${where}${e.organizer?` · ${e.organizer}`:''}${tags}</div>${e.note?`<div class="n">${e.note}</div>`:''}</div>${poster}</a>`;
   }
   list.innerHTML = html;
 }

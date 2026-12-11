@@ -1,6 +1,6 @@
 {
  "app": "kapan",
- "generated_at": "2026-12-08T12:43:43.989914Z",
+ "generated_at": "2026-12-11T03:41:33.459428Z",
  "timezone": "Asia/Jakarta",
  "items": [
   {
@@ -25,6 +25,18 @@
    "url": "https://idcloudcommunity.org/event/ic-meethub35/",
    "where": "Cozwin Coffe & Ice Cream, Jatinegara",
    "poster": null,
+   "date_only": false
+  },
+  {
+   "uid": "luma-evt-gyknpZXrOtqGtGr",
+   "title": "PythonID Jakarta December 2026 Meetup",
+   "start": "2026-12-12T07:00:00Z",
+   "end": "2026-12-12T10:00:00Z",
+   "kind": "event",
+   "role": "hosting",
+   "url": "https://lu.ma/unr7xdpf",
+   "where": "Cozwin coffee & ice cream",
+   "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg",
    "date_only": false
   },
   {

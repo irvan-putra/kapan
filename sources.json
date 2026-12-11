@@ -141,6 +141,10 @@
   {
    "slug": "gdg-jogjakarta",
    "city": "jogja"
+  },
+  {
+   "slug": "gdg-cloud-jakarta",
+   "city": "jakarta"
   }
  ],
  "audiences": {
@@ -188,6 +192,15 @@
     "where": "Cozwin Coffe & Ice Cream, Jatinegara",
     "role": "going",
     "checked": "2026-12-06"
+   },
+   {
+    "title": "PythonID Jakarta December 2026 Meetup",
+    "url": "https://luma.com/unr7xdpf",
+    "start": "2026-12-12 14:00",
+    "end": "2026-12-12 17:00",
+    "where": "Cozwin Coffee & Ice Cream, Jatinegara",
+    "role": "hosting",
+    "checked": "2026-12-11"
    }
   ]
  },
@@ -340,5 +353,67 @@
    "checked": "2026-11-24",
    "note": "us 23 dec 2026; indonesian date listed as 8 jan 2027 by box office mojo, not officially announced"
   }
- ]
+ ],
+ "events": {
+  "note": "communities that publish only on telegram or their own site: listed by hand, each names the page its date came from and the day it was checked (same rule as the film entries)",
+  "entries": [
+   {
+    "title": "Kopi Darat JKTLUG Desember",
+    "start": "2026-12-13 15:00",
+    "end": "2026-12-13 18:00",
+    "city": "jakarta",
+    "venue": "Bakoel Koffie, Cikini",
+    "url": "https://jktlug.id/id/meetups/2026-12-coffee-social/",
+    "source": "jktlug",
+    "organizer": "Jakarta Linux User Group",
+    "note": "no agenda, drop in any time; tell them you are coming in the telegram group (post t.me/jktlug/14/716)",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Indonesia Innovation Summit & Expo 2026 (BRIN)",
+    "start": "2026-12-12 09:00",
+    "end": "2026-12-13 15:00",
+    "city": "jakarta",
+    "venue": "ICE BSD Hall 7-8, BSD City (runs 10-13 dec)",
+    "url": "https://iise-expo.id/event/visitor/",
+    "source": "brin",
+    "organizer": "BRIN",
+    "note": "science & innovation expo, not a dev meetup: AI playground, robot arena. ticketed - student Rp25.000, public Rp50.000 a day",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Agent Stack 48: AI agents & tools hackathon",
+    "start": "2026-12-11 23:00",
+    "end": "2026-12-13 22:00",
+    "online": true,
+    "url": "https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon",
+    "source": "lablab",
+    "organizer": "lablab.ai",
+    "note": "48h online hackathon; registration closes at the 23.00 friday kickoff, submissions 22.00 sunday (the event page lists 23.00 sunday, the live dashboard 22.00)",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day 1)",
+    "start": "2026-12-12 19:00",
+    "end": "2026-12-12 22:00",
+    "online": true,
+    "url": "https://aipreneuracademy.id/",
+    "source": "aipreneur",
+    "organizer": "AIPreneur Academy",
+    "note": "paid masterclass, Rp299.000 covers both days, live on zoom; day 2 sunday 19.00-22.00",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day 2)",
+    "start": "2026-12-13 19:00",
+    "end": "2026-12-13 22:00",
+    "online": true,
+    "url": "https://aipreneuracademy.id/",
+    "source": "aipreneur",
+    "organizer": "AIPreneur Academy",
+    "note": "second day of the Rp299.000 zoom masterclass",
+    "checked": "2026-12-11"
+   }
+  ]
+ }
 }
