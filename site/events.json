@@ -1,7 +1,7 @@
 {
  "app": "kapan",
  "repo": "irvan-putra/kapan",
- "generated_at": "2026-12-11T03:50:37.740939Z",
+ "generated_at": "2026-12-11T03:53:22.519664Z",
  "timezone": "Asia/Jakarta",
  "window_days": 90,
  "cities": [
@@ -17,10 +17,10 @@
    "name": "luma jakarta city page",
    "page_url": "https://lu.ma/jakarta",
    "feed_url": "https://lu.ma/jakarta",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 2,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "calendars_found": 6
   },
   {
@@ -29,10 +29,10 @@
    "name": "luma surabaya city page",
    "page_url": "https://lu.ma/surabaya",
    "feed_url": "https://lu.ma/surabaya",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "calendars_found": 0
   },
   {
@@ -41,10 +41,10 @@
    "name": "luma bandung city page",
    "page_url": "https://lu.ma/bandung",
    "feed_url": "https://lu.ma/bandung",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "calendars_found": 0
   },
   {
@@ -52,10 +52,10 @@
    "name": "The Reader's Trail Activation",
    "page_url": "https://lu.ma/calendar/cal-0mY59kiyIHcP3Cx",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-0mY59kiyIHcP3Cx",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -63,10 +63,10 @@
    "name": "MinutesOfManager",
    "page_url": "https://lu.ma/calendar/cal-6xU34RQ0RYUAlED",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-6xU34RQ0RYUAlED",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -74,10 +74,10 @@
    "name": "luma community calendar U7BhYg",
    "page_url": "https://lu.ma/calendar/cal-H0SGDeMJ0U7BhYg",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-H0SGDeMJ0U7BhYg",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -85,10 +85,10 @@
    "name": "luma community calendar iD4sFK",
    "page_url": "https://lu.ma/calendar/cal-I8623lgCMiD4sFK",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-I8623lgCMiD4sFK",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -96,10 +96,10 @@
    "name": "luma community calendar x2pwFv",
    "page_url": "https://lu.ma/calendar/cal-vQha8UpLvx2pwFv",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-vQha8UpLvx2pwFv",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -107,10 +107,10 @@
    "name": "Alibaba Cloud Indonesia",
    "page_url": "https://lu.ma/calendar/cal-voSSwwLPSpm5LRL",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-voSSwwLPSpm5LRL",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -118,10 +118,10 @@
    "name": "Build Club",
    "page_url": "https://lu.ma/calendar/cal-yrYsEKDQ91hPMWy",
    "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-yrYsEKDQ91hPMWy",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z",
+   "last_success_at": "2026-12-11T03:53:22.519664Z",
    "not_modified": true
   },
   {
@@ -129,120 +129,120 @@
    "name": "aws ug jakarta",
    "page_url": "https://www.meetup.com/aws-ug-jakarta/",
    "feed_url": "https://www.meetup.com/aws-ug-jakarta/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-owasp-jakarta-chapter",
    "name": "owasp jakarta chapter",
    "page_url": "https://www.meetup.com/owasp-jakarta-chapter/",
    "feed_url": "https://www.meetup.com/owasp-jakarta-chapter/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-gdg-jakarta",
    "name": "gdg jakarta",
    "page_url": "https://www.meetup.com/gdg-jakarta/",
    "feed_url": "https://www.meetup.com/gdg-jakarta/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-flutter-jakarta",
    "name": "flutter jakarta",
    "page_url": "https://www.meetup.com/flutter-jakarta/",
    "feed_url": "https://www.meetup.com/flutter-jakarta/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-jakarta-node-js-meetup",
    "name": "jakarta node js meetup",
    "page_url": "https://www.meetup.com/jakarta-node-js-meetup/",
    "feed_url": "https://www.meetup.com/jakarta-node-js-meetup/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-jakartas-linux-open-source-software-meetup-group",
    "name": "jakartas linux open source software meetup group",
    "page_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/",
    "feed_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-python-id",
    "name": "python id",
    "page_url": "https://www.meetup.com/python-id/",
    "feed_url": "https://www.meetup.com/python-id/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-gdg-jogjakarta",
    "name": "gdg jogjakarta",
    "page_url": "https://www.meetup.com/gdg-jogjakarta/",
    "feed_url": "https://www.meetup.com/gdg-jogjakarta/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-aws-user-group-jogja",
    "name": "aws user group jogja",
    "page_url": "https://www.meetup.com/aws-user-group-jogja/",
    "feed_url": "https://www.meetup.com/aws-user-group-jogja/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-aws-sbg-at-university-of-amikom-yogyakarta",
    "name": "aws sbg at university of amikom yogyakarta",
    "page_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/",
    "feed_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-yogyakarta-wordpress-meetup",
    "name": "yogyakarta wordpress meetup",
    "page_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/",
    "feed_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "meetup-stacks-indonesia",
    "name": "stacks indonesia",
    "page_url": "https://www.meetup.com/stacks-indonesia/",
    "feed_url": "https://www.meetup.com/stacks-indonesia/events/ical/",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "gdg-gdg-jakarta",
@@ -250,10 +250,10 @@
    "name": "gdg jakarta",
    "page_url": "https://gdg.community.dev/gdg-jakarta/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/642/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "gdg-gdg-jogjakarta",
@@ -261,10 +261,10 @@
    "name": "gdg jogjakarta",
    "page_url": "https://gdg.community.dev/gdg-jogjakarta/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/577/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 0,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "gdg-gdg-cloud-jakarta",
@@ -272,10 +272,10 @@
    "name": "gdg cloud jakarta",
    "page_url": "https://gdg.community.dev/gdg-cloud-jakarta/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/1158/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "gdg-gdg-surabaya",
@@ -283,10 +283,10 @@
    "name": "gdg surabaya",
    "page_url": "https://gdg.community.dev/gdg-surabaya/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/694/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "gdg-gdg-bandung",
@@ -294,10 +294,10 @@
    "name": "gdg bandung",
    "page_url": "https://gdg.community.dev/gdg-bandung/",
    "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/710/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 1,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   },
   {
    "id": "curated-events",
@@ -305,10 +305,10 @@
    "name": "curated entries (checked by hand)",
    "page_url": "https://github.com/irvan-putra/kapan/blob/main/sources.json",
    "feed_url": "",
-   "fetched_at": "2026-12-11T03:50:37.740939Z",
+   "fetched_at": "2026-12-11T03:53:22.519664Z",
    "ok": true,
    "count": 8,
-   "last_success_at": "2026-12-11T03:50:37.740939Z"
+   "last_success_at": "2026-12-11T03:53:22.519664Z"
   }
  ],
  "events": [
@@ -508,13 +508,13 @@
    "end": "2026-12-19T10:00:00Z",
    "city": "bandung",
    "online": false,
-   "venue": null,
+   "venue": "éL Hotel Bandung, No.2 Jalan Merdeka, Kota Bandung, Jawa Barat",
    "url": "https://gdg.community.dev/events/details/google-gdg-bandung-presents-devfest-bandung-2026-tech-meets-human/",
    "source": "gdg",
    "organizer": "gdg bandung",
    "uid": "gdg-devfestbandung2026techmeetshuman-2026-12-19",
    "source_id": "gdg-gdg-bandung",
-   "venue_tbd": true,
+   "venue_tbd": false,
    "poster": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_a9oIuqI"
   },
   {

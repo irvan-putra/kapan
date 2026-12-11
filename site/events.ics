@@ -7,7 +7,7 @@ X-WR-CALNAME:kapan dev events
 X-WR-TIMEZONE:Asia/Jakarta
 BEGIN:VEVENT
 UID:curated-agentstack48aiagentstoolshackathon-2026-12-11@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261211T160000Z
 DTEND:20261213T150000Z
 SUMMARY:Agent Stack 48: AI agents & tools hackathon
@@ -18,7 +18,7 @@ DESCRIPTION:https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-h
 END:VEVENT
 BEGIN:VEVENT
 UID:gdg-devfest2026surabayabuildsecureandscalableagent-2026-12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T010000Z
 DTEND:20261212T103000Z
 SUMMARY:DevFest 2026 Surabaya : Build Secure and Scalable Agent
@@ -30,7 +30,7 @@ DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-surabaya-
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-surabayadev12thanniversaryinnovatex-2026-12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T010000Z
 DTEND:20261212T080000Z
 SUMMARY:SurabayaDev 12th Anniversary (InnovateX)
@@ -40,7 +40,7 @@ DESCRIPTION:https://surabayadev.org/event/surabayadev-12th-anniversary
 END:VEVENT
 BEGIN:VEVENT
 UID:gdg-devfestcloudjakarta2026-2026-12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T020000Z
 DTEND:20261212T110000Z
 SUMMARY:DevFest Cloud Jakarta 2026
@@ -53,7 +53,7 @@ DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-cloud-jak
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-indonesiainnovationsummitexpo2026brin-2026-12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T020000Z
 DTEND:20261213T080000Z
 SUMMARY:Indonesia Innovation Summit & Expo 2026 (BRIN)
@@ -63,7 +63,7 @@ DESCRIPTION:https://iise-expo.id/event/visitor/
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-bandungpymeetupmonthlydecember-2026-12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T060000Z
 DTEND:20261212T100000Z
 SUMMARY:Bandung.py Meetup Monthly (December)
@@ -73,7 +73,7 @@ DESCRIPTION:https://luma.com/cawl3vvx
 END:VEVENT
 BEGIN:VEVENT
 UID:luma-evt-gyknpZXrOtqGtGr@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T070000Z
 DTEND:20261212T100000Z
 SUMMARY:PythonID Jakarta December 2026 Meetup
@@ -84,7 +84,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday1-2026
  -12-12@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261212T120000Z
 DTEND:20261212T150000Z
 SUMMARY:AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day
@@ -95,7 +95,7 @@ DESCRIPTION:https://aipreneuracademy.id/
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-kopidaratjktlugdesember-2026-12-13@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261213T080000Z
 DTEND:20261213T110000Z
 SUMMARY:Kopi Darat JKTLUG Desember
@@ -106,7 +106,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday2-2026
  -12-13@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261213T120000Z
 DTEND:20261213T150000Z
 SUMMARY:AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day
@@ -117,7 +117,7 @@ DESCRIPTION:https://aipreneuracademy.id/
 END:VEVENT
 BEGIN:VEVENT
 UID:luma-evt-vhYK7bnqcwHfRId@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261215T033000Z
 DTEND:20261215T080000Z
 SUMMARY:IT Developer Community Workshop: Alibaba Cloud Tech Talk & Mini H
@@ -128,7 +128,7 @@ DESCRIPTION:https://lu.ma/oj894t5q
 END:VEVENT
 BEGIN:VEVENT
 UID:evt-f1jGQA5QF6XNEUp@events.lu.ma@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261215T070000Z
 DTEND:20261215T090000Z
 SUMMARY:FROM BUSINESS DATA TO BUSINESS ACTION.
@@ -141,10 +141,12 @@ DESCRIPTION:https://lu.ma/calendar/cal-voSSwwLPSpm5LRL
 END:VEVENT
 BEGIN:VEVENT
 UID:gdg-devfestbandung2026techmeetshuman-2026-12-19@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261219T003000Z
 DTEND:20261219T100000Z
 SUMMARY:Devfest Bandung 2026 : Tech Meets Human
+LOCATION:éL Hotel Bandung\, No.2 Jalan Merdeka\, Kota Bandung\, Jawa Bar
+ at
 URL:https://gdg.community.dev/events/details/google-gdg-bandung-presents-
  devfest-bandung-2026-tech-meets-human/
 DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-bandung-p
@@ -152,7 +154,7 @@ DESCRIPTION:https://gdg.community.dev/events/details/google-gdg-bandung-p
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-codexcommunityonlinemeetup-2026-12-19@kapan
-DTSTAMP:20261211T035037Z
+DTSTAMP:20261211T035322Z
 DTSTART:20261219T090000Z
 DTEND:20261219T103000Z
 SUMMARY:Codex Community Online Meetup

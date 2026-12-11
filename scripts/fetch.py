@@ -538,6 +538,11 @@ def fetch_gdg_chapter(slug, source_log, prev, cfg):
                     if ld:
                         jd = json.loads(ld.group(1))
                         loc = jd.get("location") or {}
+                        if isinstance(loc, list):
+                            # some chapters list a virtual location alongside the place
+                            loc = next((x for x in loc if isinstance(x, dict)
+                                        and "virtual" not in str(x.get("@type", "")).lower()),
+                                       next((x for x in loc if isinstance(x, dict)), {}))
                         if isinstance(loc, dict):
                             addr = loc.get("address")
                             if isinstance(addr, dict):
