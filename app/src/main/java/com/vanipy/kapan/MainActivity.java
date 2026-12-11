@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * kapan - developer events and film/festival dates in jakarta & jogja.
+ * kapan - developer events and film/festival dates in jakarta, jogja, surabaya & bandung.
  * Two audience tabs over the public listings on vanipy.com/kapan; listings
  * cache on the phone so the app reads offline after the first fetch.
  */
@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
         page.setBackgroundColor(Ui.BG);
 
         TextView head = Ui.text(this, 13, Ui.DIM, Typeface.NORMAL);
-        head.setText("kapan - what's on in jakarta & jogja");
+        head.setText("kapan - what's on in jakarta, jogja, surabaya & bandung");
         Ui.pad(head, this, 16, 14, 16, 4);
         page.addView(head);
 

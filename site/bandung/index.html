@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kapan - developer events &amp; film dates in jakarta, jogja, surabaya &amp; bandung</title>
+<meta name="description" content="upcoming developer events and film/festival dates in jakarta, yogyakarta, surabaya and bandung, gathered from public community pages. best effort, not exhaustive.">
+<link rel="alternate" type="text/calendar" href="/kapan/bandung/events.ics" title="kapan events feed">
+<style>
+:root{--bg:#0e0f13;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--dim:#9aa3b2;--accent:#7ee0a3;--accent2:#7ec3e0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,system-ui,"Segoe UI",roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px 16px 80px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1{font-size:1.6rem;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:.2rem 0 1rem;font-size:.95rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 .6rem}
+.chips.filters{margin:0 0 1.2rem}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:5px 14px;font-size:.9rem;cursor:pointer}
+.chip.on{color:#0c0d10;background:var(--accent);border-color:var(--accent);font-weight:600}
+.chips.aud .chip.on{background:var(--accent2);border-color:var(--accent2)}
+.day{margin:1.4rem 0 .5rem;color:var(--dim);font-size:.85rem;text-transform:lowercase;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sec{margin:1.8rem 0 .2rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent2)}
+.ev{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ev .b{flex:1;min-width:0}
+.ev .p{width:72px;height:72px;flex:none;border-radius:8px;object-fit:cover;border:1px solid var(--line);cursor:zoom-in;background:var(--bg)}
+.ev:hover{border-color:var(--accent)}
+.ev .t{font-weight:600}
+.ev .m{color:var(--dim);font-size:.85rem;margin-top:3px}
+.ev .n{color:var(--dim);font-size:.8rem;margin-top:3px;font-style:italic}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px;color:var(--dim);vertical-align:middle}
+.tag.on{color:var(--accent2);border-color:var(--accent2)}
+.tag.tbd{color:#e0b47e;border-color:#e0b47e}
+.empty{color:var(--dim);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+footer a{color:var(--accent2);text-decoration:none}
+.src{word-break:break-all}
+details{margin:.6rem 0}
+summary{cursor:pointer}
+a.brand{color:inherit}
+.mobcities{display:none}
+@media (max-width:640px){
+body{padding:8px 10px 48px;line-height:1.35}
+h1{font-size:1.15rem;display:inline}
+.sub{margin:.1rem 0 .3rem;font-size:.72rem;line-height:1.3}
+.sub.cities{display:none}
+.mobcities{display:block}
+.chips{gap:5px;margin:0 0 .25rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips.filters{margin:0 0 .35rem}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:2px 9px;font-size:.74rem;white-space:nowrap;flex:none}
+.day{margin:.5rem 0 .25rem;font-size:.78rem;padding-bottom:2px}
+.ev{padding:7px 10px;margin:5px 0;border-radius:10px;gap:8px}
+.ev .p{width:48px;height:48px;border-radius:6px}
+.ev .t{font-size:.92rem;line-height:1.3}
+.ev .m{font-size:.76rem;margin-top:2px;line-height:1.3}
+.ev .n{font-size:.72rem;margin-top:2px}
+}
+</style>
+</head>
+<body>
+<h1>kapan</h1>
+<p class="sub" id="audsub"></p>
+<p class="sub cities" id="citynav" style="margin-bottom:.6rem"></p>
+<div class="chips aud" id="audchips"></div>
+<div class="chips filters" id="chips"></div>
+<section id="care" style="display:none">
+<h2 class="day">your countdowns <span class="dim" style="font-weight:normal">(picked by instinct from what it knows, plus your stars)</span></h2>
+<div id="carelist"></div>
+</section>
+<section id="next">
+<h2 class="day" id="nexthead">next event</h2>
+<a class="ev" id="nextcard" target="_blank" rel="noopener">
+<div class="b">
+<div class="t" id="nexttitle"></div>
+<div class="m" id="nextwhen"></div>
+</div>
+<span class="tag on" id="nextleft" aria-live="polite"></span>
+</a>
+</section>
+<div id="list"></div>
+<footer>
+<p class="mobcities" id="mobcities"></p>
+<p>subscribe: <a href="/kapan/bandung/events.ics">events.ics</a> (developer events; add by url in your calendar app) · source: <a href="https://github.com/irvan-putra/kapan">github.com/irvan-putra/kapan</a> · add a source or a film: <a href="https://github.com/irvan-putra/kapan/edit/main/sources.json">edit sources.json</a></p>
+<p id="meta"></p>
+<details><summary>sources &amp; freshness</summary><div id="srcs"></div></details>
+<p id="filmhonesty"></p>
+<p>missing something? that is expected - coverage depends on the public sources listed above. pull requests adding sources are welcome.</p>
+</footer>
+<script id="evdata" type="application/json">{"app": "kapan", "repo": "irvan-putra/kapan", "generated_at": "2026-12-11T03:50:37.740939Z", "timezone": "Asia/Jakarta", "window_days": 90, "cities": ["jakarta", "jogja", "surabaya", "bandung"], "sources": [{"id": "luma-city-jakarta", "type": "luma-city", "name": "luma jakarta city page", "page_url": "https://lu.ma/jakarta", "feed_url": "https://lu.ma/jakarta", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 2, "last_success_at": "2026-12-11T03:50:37.740939Z", "calendars_found": 6}, {"id": "luma-city-surabaya", "type": "luma-city", "name": "luma surabaya city page", "page_url": "https://lu.ma/surabaya", "feed_url": "https://lu.ma/surabaya", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "calendars_found": 0}, {"id": "luma-city-bandung", "type": "luma-city", "name": "luma bandung city page", "page_url": "https://lu.ma/bandung", "feed_url": "https://lu.ma/bandung", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "calendars_found": 0}, {"id": "luma-cal-cal-0mY59kiyIHcP3Cx", "name": "The Reader's Trail Activation", "page_url": "https://lu.ma/calendar/cal-0mY59kiyIHcP3Cx", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-0mY59kiyIHcP3Cx", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-6xU34RQ0RYUAlED", "name": "MinutesOfManager", "page_url": "https://lu.ma/calendar/cal-6xU34RQ0RYUAlED", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-6xU34RQ0RYUAlED", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-H0SGDeMJ0U7BhYg", "name": "luma community calendar U7BhYg", "page_url": "https://lu.ma/calendar/cal-H0SGDeMJ0U7BhYg", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-H0SGDeMJ0U7BhYg", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-I8623lgCMiD4sFK", "name": "luma community calendar iD4sFK", "page_url": "https://lu.ma/calendar/cal-I8623lgCMiD4sFK", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-I8623lgCMiD4sFK", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-vQha8UpLvx2pwFv", "name": "luma community calendar x2pwFv", "page_url": "https://lu.ma/calendar/cal-vQha8UpLvx2pwFv", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-vQha8UpLvx2pwFv", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-voSSwwLPSpm5LRL", "name": "Alibaba Cloud Indonesia", "page_url": "https://lu.ma/calendar/cal-voSSwwLPSpm5LRL", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-voSSwwLPSpm5LRL", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 1, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "luma-cal-cal-yrYsEKDQ91hPMWy", "name": "Build Club", "page_url": "https://lu.ma/calendar/cal-yrYsEKDQ91hPMWy", "feed_url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-yrYsEKDQ91hPMWy", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z", "not_modified": true}, {"id": "meetup-aws-ug-jakarta", "name": "aws ug jakarta", "page_url": "https://www.meetup.com/aws-ug-jakarta/", "feed_url": "https://www.meetup.com/aws-ug-jakarta/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-owasp-jakarta-chapter", "name": "owasp jakarta chapter", "page_url": "https://www.meetup.com/owasp-jakarta-chapter/", "feed_url": "https://www.meetup.com/owasp-jakarta-chapter/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-gdg-jakarta", "name": "gdg jakarta", "page_url": "https://www.meetup.com/gdg-jakarta/", "feed_url": "https://www.meetup.com/gdg-jakarta/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-flutter-jakarta", "name": "flutter jakarta", "page_url": "https://www.meetup.com/flutter-jakarta/", "feed_url": "https://www.meetup.com/flutter-jakarta/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-jakarta-node-js-meetup", "name": "jakarta node js meetup", "page_url": "https://www.meetup.com/jakarta-node-js-meetup/", "feed_url": "https://www.meetup.com/jakarta-node-js-meetup/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-jakartas-linux-open-source-software-meetup-group", "name": "jakartas linux open source software meetup group", "page_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/", "feed_url": "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-python-id", "name": "python id", "page_url": "https://www.meetup.com/python-id/", "feed_url": "https://www.meetup.com/python-id/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-gdg-jogjakarta", "name": "gdg jogjakarta", "page_url": "https://www.meetup.com/gdg-jogjakarta/", "feed_url": "https://www.meetup.com/gdg-jogjakarta/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-aws-user-group-jogja", "name": "aws user group jogja", "page_url": "https://www.meetup.com/aws-user-group-jogja/", "feed_url": "https://www.meetup.com/aws-user-group-jogja/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-aws-sbg-at-university-of-amikom-yogyakarta", "name": "aws sbg at university of amikom yogyakarta", "page_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/", "feed_url": "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-yogyakarta-wordpress-meetup", "name": "yogyakarta wordpress meetup", "page_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/", "feed_url": "https://www.meetup.com/yogyakarta-wordpress-meetup/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "meetup-stacks-indonesia", "name": "stacks indonesia", "page_url": "https://www.meetup.com/stacks-indonesia/", "feed_url": "https://www.meetup.com/stacks-indonesia/events/ical/", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "gdg-gdg-jakarta", "type": "gdg", "name": "gdg jakarta", "page_url": "https://gdg.community.dev/gdg-jakarta/", "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/642/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "gdg-gdg-jogjakarta", "type": "gdg", "name": "gdg jogjakarta", "page_url": "https://gdg.community.dev/gdg-jogjakarta/", "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/577/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 0, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "gdg-gdg-cloud-jakarta", "type": "gdg", "name": "gdg cloud jakarta", "page_url": "https://gdg.community.dev/gdg-cloud-jakarta/", "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/1158/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 1, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "gdg-gdg-surabaya", "type": "gdg", "name": "gdg surabaya", "page_url": "https://gdg.community.dev/gdg-surabaya/", "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/694/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 1, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "gdg-gdg-bandung", "type": "gdg", "name": "gdg bandung", "page_url": "https://gdg.community.dev/gdg-bandung/", "feed_url": "https://gdg.community.dev/api/event_slim/for_chapter/710/?page_size=20&status=Live&include_cohosted_events=true&order=start_date&fields=title,start_date,end_date,event_type_title,url,description_short,picture", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 1, "last_success_at": "2026-12-11T03:50:37.740939Z"}, {"id": "curated-events", "type": "curated", "name": "curated entries (checked by hand)", "page_url": "https://github.com/irvan-putra/kapan/blob/main/sources.json", "feed_url": "", "fetched_at": "2026-12-11T03:50:37.740939Z", "ok": true, "count": 8, "last_success_at": "2026-12-11T03:50:37.740939Z"}], "events": [{"title": "Agent Stack 48: AI agents & tools hackathon", "start": "2026-12-11T16:00:00Z", "end": "2026-12-13T15:00:00Z", "city": null, "online": true, "venue": null, "url": "https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon", "source": "lablab", "organizer": "lablab.ai", "uid": "curated-agentstack48aiagentstoolshackathon-2026-12-11", "source_id": "curated-events", "venue_tbd": false, "note": "48h online hackathon; registration closes at the 23.00 friday kickoff, submissions 22.00 sunday (the event page lists 23.00 sunday, the live dashboard 22.00)", "checked": "2026-12-11", "poster": "https://storage.googleapis.com/lablab-static-eu/events/agent_stack48_hackathon_banner_h9qbq5ir59jk4v0ii0kcct29.jpg"}, {"title": "DevFest 2026 Surabaya : Build Secure and Scalable Agent", "start": "2026-12-12T01:00:00Z", "end": "2026-12-12T10:30:00Z", "city": "surabaya", "online": false, "venue": "BG Junction Mall, 1-7 Jalan Bubutan, Surabaya, Jawa Timur", "url": "https://gdg.community.dev/events/details/google-gdg-surabaya-presents-devfest-2026-surabaya-build-secure-and-scalable-agent/", "source": "gdg", "organizer": "gdg surabaya", "uid": "gdg-devfest2026surabayabuildsecureandscalableagent-2026-12-12", "source_id": "gdg-gdg-surabaya", "venue_tbd": false, "poster": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_rLtVAGN"}, {"title": "SurabayaDev 12th Anniversary (InnovateX)", "start": "2026-12-12T01:00:00Z", "end": "2026-12-12T08:00:00Z", "city": "surabaya", "online": false, "venue": "Graha Wiyata Lt. 9, Universitas 17 Agustus 1945 Surabaya", "url": "https://surabayadev.org/event/surabayadev-12th-anniversary", "source": "surabayadev", "organizer": "SurabayaDev", "uid": "curated-surabayadev12thanniversaryinnovatex-2026-12-12", "source_id": "curated-events", "venue_tbd": false, "note": "their page shows two dates: the text says 11 december, the booking data and its roadshow page say saturday 12 december 08.00-15.00", "checked": "2026-12-11", "poster": "https://surabayadev.org/storage/205/conversions/01M9DWXYJK3RSGSGYHRR6NC06B-og.jpg"}, {"title": "DevFest Cloud Jakarta 2026", "start": "2026-12-12T02:00:00Z", "end": "2026-12-12T11:00:00Z", "city": "jakarta", "online": false, "venue": "fX Sudirman, Jalan Jenderal Sudirman, Kota Jakarta Pusat, Jakarta", "url": "https://gdg.community.dev/events/details/google-gdg-cloud-jakarta-presents-devfest-cloud-jakarta-2026/", "source": "gdg", "organizer": "gdg cloud jakarta", "uid": "gdg-devfestcloudjakarta2026-2026-12-12", "source_id": "gdg-gdg-cloud-jakarta", "venue_tbd": false, "poster": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_uLwlfmx"}, {"title": "Indonesia Innovation Summit & Expo 2026 (BRIN)", "start": "2026-12-12T02:00:00Z", "end": "2026-12-13T08:00:00Z", "city": "jakarta", "online": false, "venue": "ICE BSD Hall 7-8, BSD City (runs 10-13 dec)", "url": "https://iise-expo.id/event/visitor/", "source": "brin", "organizer": "BRIN", "uid": "curated-indonesiainnovationsummitexpo2026brin-2026-12-12", "source_id": "curated-events", "venue_tbd": false, "note": "science & innovation expo, not a dev meetup: AI playground, robot arena. ticketed - student Rp25.000, public Rp50.000 a day", "checked": "2026-12-11", "poster": "https://iise-expo.id/wp-content/uploads/2026/08/business-team-hand-shake-isolated-white-background-with-clipping-path-included-1-scaled.png"}, {"title": "Bandung.py Meetup Monthly (December)", "start": "2026-12-12T06:00:00Z", "end": "2026-12-12T10:00:00Z", "city": "bandung", "online": false, "venue": "D'Botanica Bandung Mall, Cicendo", "url": "https://luma.com/cawl3vvx", "source": "luma", "organizer": "Bandung Python", "uid": "curated-bandungpymeetupmonthlydecember-2026-12-12", "source_id": "curated-events", "venue_tbd": false, "note": "min. one drink; registration needs host approval on the luma page", "checked": "2026-12-11", "poster": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/d5/7c49af04-9f70-4f78-b435-3acdc7f1bfc0.png"}, {"title": "PythonID Jakarta December 2026 Meetup", "start": "2026-12-12T07:00:00Z", "end": "2026-12-12T10:00:00Z", "city": "jakarta", "online": false, "venue": "Cozwin coffee & ice cream", "url": "https://lu.ma/unr7xdpf", "source": "luma", "organizer": null, "uid": "luma-evt-gyknpZXrOtqGtGr", "source_id": "luma-city-jakarta", "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg"}, {"title": "AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day 1)", "start": "2026-12-12T12:00:00Z", "end": "2026-12-12T15:00:00Z", "city": null, "online": true, "venue": null, "url": "https://aipreneuracademy.id/", "source": "aipreneur", "organizer": "AIPreneur Academy", "uid": "curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday1-2026-12-12", "source_id": "curated-events", "venue_tbd": false, "note": "paid masterclass, Rp299.000 covers both days, live on zoom; day 2 sunday 19.00-22.00", "checked": "2026-12-11"}, {"title": "Kopi Darat JKTLUG Desember", "start": "2026-12-13T08:00:00Z", "end": "2026-12-13T11:00:00Z", "city": "jakarta", "online": false, "venue": "Bakoel Koffie, Cikini", "url": "https://jktlug.id/id/meetups/2026-12-coffee-social/", "source": "jktlug", "organizer": "Jakarta Linux User Group", "uid": "curated-kopidaratjktlugdesember-2026-12-13", "source_id": "curated-events", "venue_tbd": false, "note": "no agenda, drop in any time; tell them you are coming in the telegram group (post t.me/jktlug/14/716)", "checked": "2026-12-11"}, {"title": "AIpreneur Masterclass: Bangun Bisnis AI Pakai Multiple Agent (day 2)", "start": "2026-12-13T12:00:00Z", "end": "2026-12-13T15:00:00Z", "city": null, "online": true, "venue": null, "url": "https://aipreneuracademy.id/", "source": "aipreneur", "organizer": "AIPreneur Academy", "uid": "curated-aipreneurmasterclassbangunbisnisaipakaimultipleagentday2-2026-12-13", "source_id": "curated-events", "venue_tbd": false, "note": "second day of the Rp299.000 zoom masterclass", "checked": "2026-12-11"}, {"title": "IT Developer Community Workshop: Alibaba Cloud Tech Talk & Mini Hackathon", "start": "2026-12-15T03:30:00Z", "end": "2026-12-15T08:00:00Z", "city": "jakarta", "online": false, "venue": "Treasury Office Tower", "url": "https://lu.ma/oj894t5q", "source": "luma", "organizer": "Alibaba Cloud Indonesia", "uid": "luma-evt-vhYK7bnqcwHfRId", "source_id": "luma-city-jakarta", "poster": "https://images.lumacdn.com/uploads/if/cedd450f-69e2-41c6-8ffd-d094915978f8.png"}, {"title": "FROM BUSINESS DATA TO BUSINESS ACTION.", "start": "2026-12-15T07:00:00Z", "end": "2026-12-15T09:00:00Z", "city": "jakarta", "online": false, "venue": "Treasury Office Tower, Gedung Treasury Tower , Kawasan District 8 LOT 28, SCBD, Jl. Tulodong Atas 2 No.28, RT.5/RW.3, Senayan, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12190, Indonesia", "url": "https://lu.ma/calendar/cal-voSSwwLPSpm5LRL", "source": "luma", "organizer": "Alibaba Cloud Indonesia", "uid": "evt-f1jGQA5QF6XNEUp@events.lu.ma", "venue_tbd": false, "source_id": "luma-cal-cal-voSSwwLPSpm5LRL", "recurring": false, "poster": "https://images.lumacdn.com/uploads/3c/ddc69b85-019c-4217-a8b4-411543708b26.png"}, {"title": "Devfest Bandung 2026 : Tech Meets Human", "start": "2026-12-19T00:30:00Z", "end": "2026-12-19T10:00:00Z", "city": "bandung", "online": false, "venue": null, "url": "https://gdg.community.dev/events/details/google-gdg-bandung-presents-devfest-bandung-2026-tech-meets-human/", "source": "gdg", "organizer": "gdg bandung", "uid": "gdg-devfestbandung2026techmeetshuman-2026-12-19", "source_id": "gdg-gdg-bandung", "venue_tbd": true, "poster": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_a9oIuqI"}, {"title": "Codex Community Online Meetup", "start": "2026-12-19T09:00:00Z", "end": "2026-12-19T10:30:00Z", "city": null, "online": true, "venue": null, "url": "https://luma.com/e8k42d81", "source": "luma", "organizer": "Codex Community Events", "uid": "curated-codexcommunityonlinemeetup-2026-12-19", "source_id": "curated-events", "venue_tbd": false, "note": "free, approval required, in bahasa indonesia; online via google meet", "checked": "2026-12-11", "poster": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3y/207af08d-9fc6-4060-9192-a5251e2a440f.png"}]}</script>
+<script id="filmdata" type="application/json">{"app": "kapan", "generated_at": "2026-12-11T03:50:37.740939Z", "timezone": "Asia/Jakarta", "films": [{"title": "Hexed", "kind": "cinema", "cities": [], "start": "2026-11-26T17:00:00Z", "date_only": true, "end": "2026-12-16T17:00:00Z", "url": "https://m.21cineplex.com/movies/26HEXD", "source": "cinema xxi", "verified": true, "checked": "2026-11-24", "note": "walt disney animation studios; indonesian theatrical release 27 nov per cinema xxi. run length varies by cinema", "care": true, "uid": "film-hexed", "poster": "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HEXD.jpg"}, {"title": "Your Name (4K re-release)", "kind": "cinema", "cities": [], "start": "2026-12-01T17:00:00Z", "date_only": true, "end": "2026-12-21T17:00:00Z", "url": "https://www.cnnindonesia.com/hiburan/20261102114425-220-1422239/your-name-makoto-shinkai-tayang-lagi-di-bioskop-2-desember", "source": "cbi pictures via cnn indonesia", "verified": true, "checked": "2026-11-24", "note": "makoto shinkai's kimi no na wa returns for its 10th anniversary in a 4k remaster", "care": false, "uid": "film-yourname4krerelease", "poster": "https://akcdn.detik.net.id/visual/2020/07/07/anime-your-name-2_169.png?w=1200"}, {"title": "Dune: Part Two (IMAX reissue)", "kind": "cinema", "cities": [], "start": "2026-12-08T17:00:00Z", "date_only": true, "end": "2026-12-28T17:00:00Z", "url": "https://katadata.co.id/lifestyle/varia/6b041d8c7fe0a/20-film-bioskop-desember-2026-lengkap-jadwal-tayang-dan-sinopsis", "source": "cinema xxi via katadata", "verified": true, "checked": "2026-11-24", "note": "limited imax reissue ahead of part three, with exclusive part three footage", "care": false, "uid": "film-duneparttwoimaxreissue", "poster": "https://cdn1.katadata.co.id/media/images/thumb/2026/11/23/Dune_Part_Three-2026_11_23-17_59_39_a34c48149f2eb1a48cc9200e1e98173e_960x640_thumb.png"}, {"title": "Avengers: Doomsday", "kind": "cinema", "cities": [], "start": "2026-12-15T17:00:00Z", "date_only": true, "end": "2027-01-04T17:00:00Z", "url": "https://www.disney.id/movies/avengers-doomsday", "source": "disney indonesia", "verified": true, "checked": "2026-11-24", "note": "indonesian release 16 dec, two days ahead of the us (18 dec)", "care": true, "uid": "film-avengersdoomsday", "poster": "https://lumiere-a.akamaihd.net/v1/images/doomsday-teaser_62621027.jpeg?region=0%2C0%2C743%2C1100"}, {"title": "Dune: Part Three", "kind": "cinema", "cities": [], "start": "2026-12-15T17:00:00Z", "date_only": true, "end": "2027-01-04T17:00:00Z", "url": "https://www.dunemovie.com/", "source": "warner bros (dunemovie.com)", "verified": true, "checked": "2026-11-24", "note": "international release 16 dec, two days ahead of north america", "care": false, "uid": "film-dunepartthree", "poster": "https://www.dunemovie.com/images/share.jpg"}, {"title": "Hexed on Disney+", "kind": "streaming", "cities": [], "start": null, "date_only": true, "end": null, "url": "https://www.disneyplus.com/explore/articles/hexed-disney-movie", "source": "disney+", "verified": false, "checked": "2026-11-24", "note": "disney says it comes to disney+ after the theatrical run; no date announced", "care": false, "uid": "film-hexedondisney", "poster": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/DEF9F2408206140DB281400B6A0BCD89DB69A8F0E22C2CFD31850ACF6B43A314/scale?format=webp&width=1200"}, {"title": "Kineforum monthly screenings", "kind": "series", "cities": ["jakarta"], "start": null, "date_only": true, "end": null, "url": "https://www.kineforum.org/", "source": "kineforum dkj", "verified": true, "checked": "2026-11-24", "note": "curated screenings at taman ismail marzuki; the month's titles go up on the site", "care": false, "uid": "film-kineforummonthlyscreenings"}, {"title": "Mobile Suit Gundam: Hathaway - The Sorcery of Nymph Circe", "kind": "cinema", "cities": [], "start": null, "date_only": true, "end": null, "url": "https://www.campusnesia.co.id/2026/10/daftar-17-film-bioskop-tayang-desember.html", "source": "campusnesia listing", "verified": false, "checked": "2026-11-24", "note": "second hathaway sequel film; winter/december 2026 window reported, no confirmed indonesian date", "care": false, "uid": "film-mobilesuitgundamhathawaythesorceryofnymphcirce"}, {"title": "Sonic the Hedgehog 4", "kind": "cinema", "cities": [], "start": null, "date_only": true, "end": null, "url": "https://www.sonicthehedgehogmovie.com/", "source": "official movie site", "verified": false, "checked": "2026-11-24", "note": "us release 19 mar 2027; indonesian date not announced", "care": false, "uid": "film-sonicthehedgehog4", "poster": "https://dx35vtwkllhj9.cloudfront.net/paramountpictures/sonic-the-hedgehog-4/images/regions/us/share.png"}, {"title": "The Legend of Zelda", "kind": "cinema", "cities": [], "start": null, "date_only": true, "end": null, "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260908.html", "source": "nintendo", "verified": false, "checked": "2026-11-24", "note": "live-action, worldwide 30 apr 2027 per nintendo; indonesian date not announced", "care": false, "uid": "film-thelegendofzelda", "poster": "https://www.nintendo.co.jp/corporate/release/en/2026/img_260908/sns.png"}, {"title": "The Angry Birds Movie 3", "kind": "cinema", "cities": [], "start": null, "date_only": true, "end": null, "url": "https://katadata.co.id/lifestyle/varia/6b041d8c7fe0a/20-film-bioskop-desember-2026-lengkap-jadwal-tayang-dan-sinopsis", "source": "box office mojo via katadata", "verified": false, "checked": "2026-11-24", "note": "us 23 dec 2026; indonesian date listed as 8 jan 2027 by box office mojo, not officially announced", "care": false, "uid": "film-theangrybirdsmovie3", "poster": "https://cdn1.katadata.co.id/media/images/thumb/2026/11/23/Dune_Part_Three-2026_11_23-17_59_39_a34c48149f2eb1a48cc9200e1e98173e_960x640_thumb.png"}]}</script>
+<script id="caredata" type="application/json">{"app": "kapan", "generated_at": "2026-12-11T03:50:37.740939Z", "timezone": "Asia/Jakarta", "items": [{"uid": "film-hexed", "title": "Hexed", "start": "2026-11-26T17:00:00Z", "end": "2026-12-16T17:00:00Z", "kind": "film", "role": "watching", "url": "https://m.21cineplex.com/movies/26HEXD", "where": "cinemas across indonesia", "poster": "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HEXD.jpg", "date_only": true}, {"uid": "care-icmeethub35iccomendyear2026gathering-2026-12-10", "title": "iC-MeetHub #35 \"iCCom End Year 2026 Gathering\"", "start": "2026-12-10T11:00:00Z", "end": null, "kind": "event", "role": "going", "url": "https://idcloudcommunity.org/event/ic-meethub35/", "where": "Cozwin Coffe & Ice Cream, Jatinegara", "poster": null, "date_only": false}, {"uid": "luma-evt-gyknpZXrOtqGtGr", "title": "PythonID Jakarta December 2026 Meetup", "start": "2026-12-12T07:00:00Z", "end": "2026-12-12T10:00:00Z", "kind": "event", "role": "hosting", "url": "https://lu.ma/unr7xdpf", "where": "Cozwin coffee & ice cream", "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg", "date_only": false}, {"uid": "film-avengersdoomsday", "title": "Avengers: Doomsday", "start": "2026-12-15T17:00:00Z", "end": "2027-01-04T17:00:00Z", "kind": "film", "role": "watching", "url": "https://www.disney.id/movies/avengers-doomsday", "where": "cinemas across indonesia", "poster": "https://lumiere-a.akamaihd.net/v1/images/doomsday-teaser_62621027.jpeg?region=0%2C0%2C743%2C1100", "date_only": true}, {"uid": "luma-evt-4A4IQeYbKHhugyG", "title": "Diskusi Santai Jakarta", "start": "2026-12-17T02:00:00Z", "end": "2026-12-17T05:00:00Z", "kind": "event", "role": "hosting", "url": "https://luma.com/95tbtk73", "where": "Kopi Se-Indonesia Signature Menteng", "poster": "https://images.lumacdn.com/gallery-images/9r/90e41734-7f29-4f90-91da-a6ccb941a879.png", "date_only": false}, {"uid": "curated-codexcommunityonlinemeetup-2026-12-19", "title": "Codex Community Online Meetup", "start": "2026-12-19T09:00:00Z", "end": "2026-12-19T10:30:00Z", "kind": "event", "role": "going", "url": "https://luma.com/e8k42d81", "where": "online", "poster": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3y/207af08d-9fc6-4060-9192-a5251e2a440f.png", "date_only": false}, {"uid": "luma-evt-jkvPPtCG1Vu97jV", "title": "AI for Indonesia Hackathon (early interest check)", "start": "2027-01-30T01:00:00Z", "end": "2027-01-30T14:00:00Z", "kind": "event", "role": "going", "url": "https://luma.com/gkfaddxl", "where": "Jakarta", "poster": "https://images.lumacdn.com/uploads/22/26e59d4b-460d-40e1-a7b8-23eec6c83dd5.png", "date_only": false}]}</script>
+<script id="auddata" type="application/json">{"developers": {"label": "developers"}, "moviegoers": {"label": "moviegoers"}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('evdata').textContent);
+const FILMS = (JSON.parse(document.getElementById('filmdata').textContent).films) || [];
+const CARE = (JSON.parse(document.getElementById('caredata').textContent).items) || [];
+const AUDS = JSON.parse(document.getElementById('auddata').textContent);
+const AUD_KEYS = ['developers','moviegoers'];
+const CITIES = (DATA.cities && DATA.cities.length) ? DATA.cities : ['jakarta','jogja'];
+const audLabel = k => (AUDS[k] && AUDS[k].label) || k;
+const SUBS = {
+  developers: `developer events in ${CITIES.join(', ')}, gathered from public community pages.<br>best effort, not exhaustive. every event links back to its organizer page.`,
+  moviegoers: 'big releases, anime and game adaptations first; festivals and regular screenings in their own section below.<br>tracked from public source pages, dates checked by instinct (an ai assistant) - each entry links the page its date came from; entries without a confirmed date are labeled.'
+};
+const evs = DATA.events || [];
+let city = 'bandung';
+let aud = 'developers';
+const h = location.hash.replace('#','');
+if (AUD_KEYS.includes(h)) aud = h;
+else if (AUD_KEYS.includes(localStorage.getItem('kapan_aud'))) aud = localStorage.getItem('kapan_aud');
+let filmFilter = city === 'all' ? 'all' : city;
+const wibDay = d => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(d);
+const fmtDay = new Intl.DateTimeFormat('en-US',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Jakarta'});
+const fmtDayShort = new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',timeZone:'Asia/Jakarta'});
+const fmtTime = new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jakarta'});
+function bucket(e){ return e.online ? 'online' : (e.city || 'tbd'); }
+function cityFiltered(){ return evs.filter(e=> city==='all' || bucket(e)===city); }
+function filmMatches(f, flt){
+  if (flt === 'all') return true;
+  if (flt === 'cinema') return f.kind === 'cinema';
+  if (flt === 'streaming') return f.kind === 'streaming';
+  // a city filter keeps everything watchable there: local festivals/series,
+  // nationwide cinema releases and streaming
+  return (f.cities || []).includes(flt) || f.kind === 'cinema' || f.kind === 'streaming';
+}
+function filmFiltered(){ return FILMS.filter(f=>filmMatches(f, filmFilter)); }
+function renderAudChips(){
+  const el = document.getElementById('audchips');
+  el.innerHTML = AUD_KEYS.map(k=>
+    `<button class="chip ${k===aud?'on':''}" data-a="${k}">${audLabel(k)}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    aud = b.dataset.a;
+    localStorage.setItem('kapan_aud', aud);
+    history.replaceState(null, '', '#' + aud);
+    render();
+  });
+}
+function renderCityNav(){
+  const base = '/kapan/';
+  const links = ['all'].concat(CITIES).map(c=>
+    `<a class="brand" href="${base}${c==='all'?'':c+'/'}">${c}</a>`).join(' · ');
+  const nav = document.getElementById('citynav');
+  if (nav) nav.innerHTML = links;
+  const mob = document.getElementById('mobcities');
+  if (mob) mob.innerHTML = 'city pages: ' + links.replace(/ class="brand"/g, '');
+  document.title = 'kapan - ' + (city === 'all'
+    ? 'developer events & film dates in ' + CITIES.join(', ')
+    : 'developer events in ' + city);
+}
+function render(){
+  renderCityNav();
+  document.getElementById('audsub').innerHTML = SUBS[aud] || '';
+  renderAudChips();
+  document.getElementById('nexthead').textContent = aud === 'moviegoers' ? 'next date' : 'next event';
+  if (aud === 'developers') renderDev(); else renderFilms();
+  renderNext();
+}
+function renderDev(){
+  const chipsEl = document.getElementById('chips');
+  const counts = {all:evs.length, online:0, tbd:0};
+  CITIES.forEach(c=>counts[c]=0);
+  evs.forEach(e=>{counts[bucket(e)]++});
+  chipsEl.innerHTML = ['all'].concat(CITIES).concat(['online','tbd']).map(c=>
+    `<button class="chip ${c===city?'on':''}" data-c="${c}">${c==='tbd'?'venue tbd':c} (${counts[c]||0})</button>`).join('');
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{city=b.dataset.c;render();});
+  let shown = cityFiltered();
+  const list = document.getElementById('list');
+  if(!shown.length){ list.innerHTML = '<div class="empty">no upcoming events found in the checked sources right now.<br>that means none found, not none happening - the checked sources are listed below, and new events appear as organizers publish them.</div>'; return; }
+  let html='', lastDay='';
+  for(const e of shown){
+    const d = new Date(e.start);
+    const day = fmtDay.format(d);
+    if(day!==lastDay){ html += `<div class="day">${day}</div>`; lastDay=day; }
+    const time = fmtTime.format(d);
+    let where = e.online ? 'online' : (e.venue || 'venue to be announced');
+    if(where.length>90) where = where.slice(0,87).replace(/[, ]+[^, ]*$/,'')+'…';
+    const tags = [
+      e.online ? '<span class="tag on">online</span>' : '',
+      (!e.online && !e.venue) ? '<span class="tag tbd">venue tbd</span>' : '',
+      e.recurring ? '<span class="tag">repeats</span>' : '',
+      `<span class="tag">${e.source}</span>`
+    ].join('');
+    const poster = (e.poster && /^https:\/\//.test(e.poster))
+      ? `<img class="p" src="${e.poster.replace(/"/g,'')}" alt="${e.title.replace(/"/g,'&quot;')}" loading="lazy" referrerpolicy="no-referrer" onclick="event.preventDefault();event.stopPropagation();window.open(this.src,'_blank','noopener')" onerror="this.style.display='none'">`
+      : '';
+    html += `<a class="ev" href="${e.url}" target="_blank" rel="noopener"><div class="b"><div class="t">${e.title}</div><div class="m">${time} wib · ${where}${e.organizer?` · ${e.organizer}`:''}${tags}</div>${e.note?`<div class="n">${e.note}</div>`:''}</div>${poster}</a>`;
+  }
+  list.innerHTML = html;
+}
+function filmDates(f){
+  if(!f.start) return null;
+  const s = new Date(f.start), e = f.end ? new Date(f.end) : null;
+  if(e && wibDay(e) !== wibDay(s)) return fmtDayShort.format(s) + ' – ' + fmtDayShort.format(e);
+  return fmtDay.format(s).toLowerCase();
+}
+function filmWhere(f){
+  if (f.kind === 'cinema') return 'cinemas across indonesia';
+  if (f.kind === 'streaming') return 'streaming';
+  return (f.cities || []).join(' · ') || 'indonesia';
+}
+function renderFilms(){
+  const chipsEl = document.getElementById('chips');
+  const counts = {all:FILMS.length, cinema:0, streaming:0};
+  CITIES.forEach(c=>counts[c]=0);
+  FILMS.forEach(f=>{
+    if(f.kind==='cinema') counts.cinema++;
+    if(f.kind==='streaming') counts.streaming++;
+    (f.cities||[]).forEach(c=>{ if(c in counts) counts[c]++; });
+  });
+  const order = ['all','cinema'].concat(CITIES).concat(['streaming']);
+  const labels = {all:'all', cinema:'cinema', streaming:'streaming'};
+  chipsEl.innerHTML = order.map(c=>
+    `<button class="chip ${c===filmFilter?'on':''}" data-c="${c}">${labels[c]||c} (${counts[c]||0})</button>`).join('');
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filmFilter=b.dataset.c;render();});
+  const shown = filmFiltered();
+  const list = document.getElementById('list');
+  if(!shown.length){ list.innerHTML = '<div class="empty">nothing tracked for this filter right now.<br>the moviegoers list is tracked from the source pages below, dates checked by instinct (an ai assistant) - films appear as their dates get announced.</div>'; return; }
+  const isFest = f => f.kind === 'festival' || f.kind === 'series';
+  const dated = shown.filter(f=>!isFest(f) && f.start).sort((a,b)=>new Date(a.start)-new Date(b.start));
+  const undated = shown.filter(f=>!isFest(f) && !f.start);
+  const fests = shown.filter(isFest).sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
+  let html='';
+  const card = f => {
+    const ds = filmDates(f);
+    const tags = [
+      `<span class="tag">${f.kind}</span>`,
+      f.verified ? '' : '<span class="tag tbd">date unconfirmed</span>',
+      f.source ? `<span class="tag">${f.source}</span>` : ''
+    ].join('');
+    const poster = (f.poster && /^https:/.test(f.poster))
+      ? `<img class="p" src="${f.poster.replace(/"/g,'')}" alt="${f.title.replace(/"/g,'')}" loading="lazy" onclick="event.preventDefault();event.stopPropagation();window.open(this.src,'_blank','noopener')" onerror="this.style.display='none'">`
+      : '';
+    return `<a class="ev" href="${f.url}" target="_blank" rel="noopener"><div class="b"><div class="t">${f.title}</div><div class="m">${ds ? ds + ' · ' : ''}${filmWhere(f)}${tags}</div>${f.note?`<div class="n">${f.note}</div>`:''}</div>${poster}</a>`;
+  };
+  if(dated.length){
+    html += '<div class="sec">big releases</div>';
+    let lastDay='';
+    for(const f of dated){
+      const dayHead = fmtDay.format(new Date(f.start));
+      if(dayHead!==lastDay){ html += `<div class="day">${dayHead}</div>`; lastDay=dayHead; }
+      html += card(f);
+    }
+  }
+  if(undated.length){
+    html += '<div class="sec">coming, date unconfirmed</div>';
+    html += undated.map(card).join('');
+  }
+  if(fests.length){
+    html += '<div class="sec">festivals &amp; regular screenings - easy to miss</div>';
+    let lastDay='';
+    for(const f of fests){
+      const dayHead = f.start ? fmtDay.format(new Date(f.start)) : 'ongoing';
+      if(dayHead!==lastDay){ html += `<div class="day">${dayHead}</div>`; lastDay=dayHead; }
+      html += card(f);
+    }
+  }
+  list.innerHTML = html;
+}
+const gen = new Date(DATA.generated_at);
+document.getElementById('meta').textContent = `updated ${fmtDay.format(gen)}, ${fmtTime.format(gen)} wib · ${evs.length} events · ${FILMS.length} film entries · times in western indonesia time`;
+document.getElementById('srcs').innerHTML = (DATA.sources||[]).map(s=>{
+  const state = s.ok ? `${s.count} events` : `failed (${s.error||'error'})${s.kept_stale?`, showing ${s.kept_stale} older events`:''}`;
+  const fresh = s.last_success_at ? new Date(s.last_success_at) : null;
+  return `<p class="src">${s.ok?'✓':'✗'} <a href="${s.page_url}" target="_blank" rel="noopener">${s.name}</a> · ${state}${fresh?` · last ok ${fmtDay.format(fresh)}`:''}</p>`;
+}).join('');
+document.getElementById('filmhonesty').innerHTML = 'moviegoers entries are tracked by instinct (an ai assistant): cinema sites block automated fetches, so each date above is checked by instinct (an ai assistant) on the linked source page (the checked day is in the data). entries labeled date unconfirmed have no announced date yet.';
+// countdown to the soonest upcoming item in the current audience and filter
+let countdownTimer = null;
+let careTimer = null;
+render();
+renderCare();
+function renderCare(){
+  // your countdowns: picks by Instinct (an AI assistant) from what it knows, plus on-device stars - hosted/going events and care films, all ticking
+  if (careTimer) { clearInterval(careTimer); careTimer = null; }
+  const sec = document.getElementById('care');
+  const now = Date.now();
+  const upcoming = CARE.filter(i=>{
+    if(!i.start) return false;
+    const end = i.end ? new Date(i.end).getTime()
+      : new Date(i.start).getTime() + (i.date_only ? 20*3600000 : 3*3600000);
+    return end > now;
+  });
+  if(!upcoming.length){ sec.style.display='none'; return; }
+  sec.style.display='';
+  const el = document.getElementById('carelist');
+  el.innerHTML = upcoming.slice(0,8).map(i=>{
+    const t = new Date(i.start).getTime();
+    const when = i.date_only ? fmtDay.format(t).toLowerCase()
+      : (fmtDay.format(t)+', '+fmtTime.format(t)+' wib').toLowerCase();
+    const role = i.role==='hosting' ? '<span class="tag on">hosting</span>'
+      : i.kind==='film' ? '<span class="tag">film pick</span>'
+      : '<span class="tag">going</span>';
+    return `<a class="ev" href="${i.url}" target="_blank" rel="noopener"><div class="b"><div class="t">${i.title}</div><div class="m">${when}${i.where?` · ${i.where}`:''}${role}</div></div><span class="tag on cd" data-t="${t}"></span></a>`;
+  }).join('');
+  const pad = n => (n<10?'0':'')+n;
+  const tick = ()=>{
+    el.querySelectorAll('.cd').forEach(s=>{
+      const ms = Math.max(0, (+s.dataset.t) - Date.now());
+      let x = Math.floor(ms/1000);
+      const d = Math.floor(x/86400); x%=86400;
+      const h2 = Math.floor(x/3600), m = Math.floor(x%3600/60), s2 = x%60;
+      s.textContent = (d>0?d+'d ':'')+pad(h2)+':'+pad(m)+':'+pad(s2);
+    });
+  };
+  tick(); careTimer = setInterval(tick, 1000);
+}
+function renderNext(){
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  const sec = document.getElementById('next');
+  let upcoming;
+  if (aud === 'developers') {
+    upcoming = cityFiltered().filter(e=>new Date(e.start).getTime()>Date.now())
+      .sort((a,b)=>new Date(a.start)-new Date(b.start))[0];
+  } else {
+    upcoming = filmFiltered().filter(f=>f.start && new Date(f.start).getTime()>Date.now())
+      .sort((a,b)=>new Date(a.start)-new Date(b.start))[0];
+  }
+  if(!upcoming){ sec.style.display='none'; return; }
+  sec.style.display='';
+  const target = new Date(upcoming.start).getTime();
+  document.getElementById('nexttitle').textContent = upcoming.title || 'untitled';
+  if(upcoming.url) document.getElementById('nextcard').href = upcoming.url;
+  document.getElementById('nextwhen').textContent = (fmtDay.format(target)+', '+fmtTime.format(target)+' wib').toLowerCase();
+  const pad = n => (n<10?'0':'')+n;
+  const tick = ()=>{
+    const ms = Math.max(0, target-Date.now());
+    let s = Math.floor(ms/1000);
+    const d = Math.floor(s/86400); s%=86400;
+    const h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec2 = s%60;
+    document.getElementById('nextleft').textContent = (d>0?d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(sec2);
+  };
+  tick(); countdownTimer = setInterval(tick, 1000);
+}
+</script>
+<p class="ai-note" style="text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.7;margin:24px 12px">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>

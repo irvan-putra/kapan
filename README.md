@@ -1,6 +1,6 @@
 # kapan
 
-developer events & film dates in jakarta & jogja, on one page - and one app.
+developer events & film dates in jakarta, jogja, surabaya & bandung, on one page - and one app.
 
 kapan gathers upcoming developer events (meetups, talks, workshops, hackathons) from public community pages, and tracks films, festivals and streaming dates for moviegoers (the easy-to-miss ones especially). two audience tabs on one calendar: **developers** and **moviegoers**. every entry links back to its source page - registration and tickets always happen there, not here.
 
@@ -21,7 +21,7 @@ android app (APK + home-screen widget): [latest release](https://github.com/irva
 
 developer events come from public, keyless feeds:
 
-- **luma**: the jakarta city discover page (https://lu.ma/jakarta) plus the public ical feed of every calendar that appears there. luma has no jogja city page, so jogja coverage comes from other sources.
+- **luma**: the city discover pages (https://lu.ma/jakarta, /surabaya, /bandung) plus the public ical feed of every calendar that appears there. luma has no jogja city page, so jogja coverage comes from other sources.
 - **meetup**: each group's public ical feed (`https://www.meetup.com/<group>/events/ical/`), for a chosen list of jakarta and jogja developer groups in `sources.json`.
 - **gdg**: chapter pages on gdg.community.dev.
 - **hand-checked entries**: a community that publishes only on telegram or its own site
@@ -29,7 +29,7 @@ developer events come from public, keyless feeds:
   `events.entries` in `sources.json`: each entry names the page its date came from and the
   day it was checked, the same rule the film entries follow.
 
-an event is only listed when its venue or title shows jakarta or jogja, or when it is online. developer relevance is checked against the keyword list in `sources.json`.
+an event is only listed when its venue or title shows one of the covered cities (jakarta, jogja, surabaya, bandung), or when it is online. the city list lives in `sources.json`; adding one there adds its chip, its page and its place in the listing. developer relevance is checked against the keyword list in `sources.json`.
 
 moviegoer entries are tracked in `sources.json`: cinema chains (xxi, cgv, cinepolis) block automated fetches, so each film/festival entry names the public page its date came from and when it was last checked (checks are done by instinct, an ai assistant, not a person). entries without a confirmed date stay listed, labeled **date unconfirmed**.
 

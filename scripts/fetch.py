@@ -24,13 +24,13 @@ UA = f"Mozilla/5.0 (compatible; {APP_NAME} events calendar; {REPO_URL})"
 WIB = ZoneInfo("Asia/Jakarta")
 NOW = datetime.now(timezone.utc)
 WINDOW_DAYS = 90
-MAX_HTTP = 40  # hard cap on requests per run, keeps Actions usage small
+MAX_HTTP = 60  # hard cap on requests per run, keeps Actions usage small
 
 ONLINE_TERMS = ["online", "virtual", "zoom", "google meet", "webinar", "livestream",
                 "live stream", "youtube", "discord", "remote", "daring"]
 LUMA_URL_RE = re.compile(r"lu(?:ma\.com|\.ma)/([A-Za-z0-9]+)")
 TBD_TERMS = ["tbd", "tba", "to be announced", "to be determined", "menyusul"]
-OTHER_CITY_RE = re.compile(r"\b(bali|denpasar|bandung|surabaya|semarang|medan|malang|makassar|singapore|kuala lumpur|bangkok|manila|batam|palembang)\b")
+OTHER_CITY_RE = re.compile(r"\b(bali|denpasar|semarang|medan|malang|makassar|singapore|kuala lumpur|bangkok|manila|batam|palembang)\b")
 
 _http_count = 0
 
@@ -471,7 +471,7 @@ def fetch_ics_feed(feed_url, source_id, name, page_url, source_log, prev,
                 other_city = OTHER_CITY_RE.search(hay.lower()) if not online else None
                 city = None if (online or other_city) else classify_city(hay, cities)
                 if other_city:
-                    continue  # announced for another city, not jakarta/jogja
+                    continue  # announced for a city kapan does not cover
                 venue = None if online else (loc if not is_tbd(loc) else None)
                 events.append({
                     "title": title, "start": iso(occ),
@@ -1002,7 +1002,7 @@ def render_site(cfg, out, films_out, care_out):
     audiences_json = json.dumps(cfg.get("audiences") or
         {"developers": {"label": "developers"}, "moviegoers": {"label": "moviegoers"}},
         ensure_ascii=False)
-    for sub, city in (("", "all"), ("jakarta", "jakarta"), ("jogja", "jogja")):
+    for sub, city in [("", "all")] + [(cid, cid) for cid in cfg["cities"]]:
         page = tpl.replace("__APPNAME__", APP_NAME).replace("__REPO__", REPO) \
                   .replace("__DATAJSON__", data_json).replace("__CITY__", city) \
                   .replace("__FILMSJSON__", films_json) \

@@ -1,6 +1,6 @@
 {
  "app": "kapan",
- "generated_at": "2026-12-11T03:41:33.459428Z",
+ "generated_at": "2026-12-11T03:50:37.740939Z",
  "timezone": "Asia/Jakarta",
  "items": [
   {
@@ -50,6 +50,30 @@
    "where": "cinemas across indonesia",
    "poster": "https://lumiere-a.akamaihd.net/v1/images/doomsday-teaser_62621027.jpeg?region=0%2C0%2C743%2C1100",
    "date_only": true
+  },
+  {
+   "uid": "luma-evt-4A4IQeYbKHhugyG",
+   "title": "Diskusi Santai Jakarta",
+   "start": "2026-12-17T02:00:00Z",
+   "end": "2026-12-17T05:00:00Z",
+   "kind": "event",
+   "role": "hosting",
+   "url": "https://luma.com/95tbtk73",
+   "where": "Kopi Se-Indonesia Signature Menteng",
+   "poster": "https://images.lumacdn.com/gallery-images/9r/90e41734-7f29-4f90-91da-a6ccb941a879.png",
+   "date_only": false
+  },
+  {
+   "uid": "curated-codexcommunityonlinemeetup-2026-12-19",
+   "title": "Codex Community Online Meetup",
+   "start": "2026-12-19T09:00:00Z",
+   "end": "2026-12-19T10:30:00Z",
+   "kind": "event",
+   "role": "going",
+   "url": "https://luma.com/e8k42d81",
+   "where": "online",
+   "poster": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3y/207af08d-9fc6-4060-9192-a5251e2a440f.png",
+   "date_only": false
   },
   {
    "uid": "luma-evt-jkvPPtCG1Vu97jV",

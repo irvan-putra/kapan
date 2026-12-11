@@ -16,6 +16,20 @@
     "bantul"
    ],
    "luma_city_slug": null
+  },
+  "surabaya": {
+   "label": "surabaya",
+   "region_terms": [
+    "surabaya"
+   ],
+   "luma_city_slug": "surabaya"
+  },
+  "bandung": {
+   "label": "bandung",
+   "region_terms": [
+    "bandung"
+   ],
+   "luma_city_slug": "bandung"
   }
  },
  "dev_keywords": [
@@ -145,6 +159,14 @@
   {
    "slug": "gdg-cloud-jakarta",
    "city": "jakarta"
+  },
+  {
+   "slug": "gdg-surabaya",
+   "city": "surabaya"
+  },
+  {
+   "slug": "gdg-bandung",
+   "city": "bandung"
   }
  ],
  "audiences": {
@@ -200,6 +222,24 @@
     "end": "2026-12-12 17:00",
     "where": "Cozwin Coffee & Ice Cream, Jatinegara",
     "role": "hosting",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Diskusi Santai Jakarta",
+    "url": "https://luma.com/95tbtk73",
+    "start": "2026-12-17 09:00",
+    "end": "2026-12-17 12:00",
+    "where": "Kopi Se-Indonesia Signature Menteng",
+    "role": "hosting",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Codex Community Online Meetup",
+    "url": "https://luma.com/e8k42d81",
+    "start": "2026-12-19 16:00",
+    "end": "2026-12-19 17:30",
+    "where": "online (google meet)",
+    "role": "going",
     "checked": "2026-12-11"
    }
   ]
@@ -357,6 +397,41 @@
  "events": {
   "note": "communities that publish only on telegram or their own site: listed by hand, each names the page its date came from and the day it was checked (same rule as the film entries)",
   "entries": [
+   {
+    "title": "SurabayaDev 12th Anniversary (InnovateX)",
+    "start": "2026-12-12 08:00",
+    "end": "2026-12-12 15:00",
+    "city": "surabaya",
+    "venue": "Graha Wiyata Lt. 9, Universitas 17 Agustus 1945 Surabaya",
+    "url": "https://surabayadev.org/event/surabayadev-12th-anniversary",
+    "source": "surabayadev",
+    "organizer": "SurabayaDev",
+    "note": "their page shows two dates: the text says 11 december, the booking data and its roadshow page say saturday 12 december 08.00-15.00",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Bandung.py Meetup Monthly (December)",
+    "start": "2026-12-12 13:00",
+    "end": "2026-12-12 17:00",
+    "city": "bandung",
+    "venue": "D'Botanica Bandung Mall, Cicendo",
+    "url": "https://luma.com/cawl3vvx",
+    "source": "luma",
+    "organizer": "Bandung Python",
+    "note": "min. one drink; registration needs host approval on the luma page",
+    "checked": "2026-12-11"
+   },
+   {
+    "title": "Codex Community Online Meetup",
+    "start": "2026-12-19 16:00",
+    "end": "2026-12-19 17:30",
+    "online": true,
+    "url": "https://luma.com/e8k42d81",
+    "source": "luma",
+    "organizer": "Codex Community Events",
+    "note": "free, approval required, in bahasa indonesia; online via google meet",
+    "checked": "2026-12-11"
+   },
    {
     "title": "Kopi Darat JKTLUG Desember",
     "start": "2026-12-13 15:00",
