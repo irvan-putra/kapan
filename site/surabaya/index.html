@@ -98,7 +98,7 @@ const AUD_KEYS = ['developers','moviegoers'];
 const CITIES = (DATA.cities && DATA.cities.length) ? DATA.cities : ['jakarta','jogja'];
 const audLabel = k => (AUDS[k] && AUDS[k].label) || k;
 const SUBS = {
-  developers: `developer events in ${CITIES.slice(0,-1).join(', ')} & ${CITIES[CITIES.length-1]}, gathered from public community pages.<br>best effort, not exhaustive. every event links back to its organizer page.`,
+  developers: 'developer events, gathered from public community pages.<br>not exhaustive, links back to its organizer page.',
   moviegoers: 'big releases, anime and game adaptations first; festivals and regular screenings in their own section below.<br>tracked from public source pages, dates checked by instinct (an ai assistant) - each entry links the page its date came from; entries without a confirmed date are labeled.'
 };
 const evs = DATA.events || [];
