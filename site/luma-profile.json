@@ -1,6 +1,6 @@
 {
   "check": "luma-profile",
-  "ran_at": "2026-12-10T20:23:47+07:00",
+  "ran_at": "2026-12-11T16:29:58+07:00",
   "status": "ok",
   "http_status": 200,
   "content_sha256": "fd7b97b694a676b0046fbb9a983fae232136f1e81241e5e86339ac01190c3918",
@@ -10,6 +10,7 @@
     "hosted": 56,
     "attended": 128
   },
-  "expected_interval_hours": 24,
+  "expected_interval_hours": null,
+  "cadence": "manual (workflow_dispatch only)",
   "note": "Public profile only. The signed-in registrations list is an agent-side check, deliberately not in CI."
 }
