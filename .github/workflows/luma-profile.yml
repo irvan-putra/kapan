@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -34,5 +35,14 @@ jobs:
             sleep 5
           done
           exit 1
+      # build site only triggers on scripts/, sources.json and its own file, so a commit that
+      # touches site/ alone is never rendered. Without this the check's result sat unpublished
+      # until something else changed scripts: on 12 December 2026 the public luma-profile.json was
+      # two days behind the repo. Dispatch the build so the check publishes itself.
+      - name: Publish the result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main
       - name: Report check outcome
         run: test "${{ steps.check.outputs.code }}" = "0"
