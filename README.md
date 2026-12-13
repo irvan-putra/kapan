@@ -2,13 +2,13 @@
 
 developer events & film dates in jakarta, jogja, surabaya & bandung, on one page - and one app.
 
-The roadmap is the [roadmap](#roadmap): one line per item, each pointing at its issue.
-
 kapan gathers upcoming developer events (meetups, talks, workshops, hackathons) from public community pages, and tracks films, festivals and streaming dates for moviegoers (the easy-to-miss ones especially). two audience tabs on one calendar: **developers** and **moviegoers**. every entry links back to its source page - registration and tickets always happen there, not here.
 
 live site: https://vanipy.com/kapan/ (tabs: developers · moviegoers; `#moviegoers` opens the film tab directly)
 combined developer feed: https://vanipy.com/kapan/events.ics (subscribe by url in any calendar app)
 android app (APK + home-screen widget): [latest release](https://github.com/irvan-putra/kapan/releases) - gallery card at https://vanipy.com/kaji/apk/
+
+The roadmap is the [roadmap](#roadmap): one line per item, each pointing at its issue.
 
 ## how it works
 
