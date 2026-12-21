@@ -1,6 +1,6 @@
 """Manual check of the owner's public Luma profile for hosted-event changes.
 
-Moved from saksi's luma-public check (2026-12-01); manual-only since
+This repo's luma-public check, moved in 2026-12-01; manual-only since
 2026-12-10, because the daily cron asked lu.ma for a page that rarely changes.
 Run it from the luma-profile workflow's Actions tab. Fetches the public page,
 hashes its visible text and compares against the previous run. The signed-in
