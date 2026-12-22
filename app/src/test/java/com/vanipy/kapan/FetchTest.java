@@ -176,4 +176,22 @@ public class FetchTest {
         assertNotNull("a connection that cannot be made is an error", err);
         assertTrue("and it names what went wrong: " + err, err.toLowerCase().contains("connect"));
     }
+
+    @Test
+    public void aCachedCopyWithNoBytesIsNotACopyToFallBackOn() throws Exception {
+        // An empty file: there is a name on disk but nothing to keep.
+        new File(ctx.getFilesDir(), "events.json").createNewFile();
+
+        assertNull("a good fetch still lands", KapanData.fetch(ctx));
+        assertTrue(new File(ctx.getFilesDir(), "events.json").length() > 0);
+    }
+
+    @Test
+    public void aUrlThatCannotEvenBeOpenedIsReported() {
+        KapanData.EVENTS_URL = "not a url at all";
+
+        String err = KapanData.fetch(ctx);
+
+        assertNotNull("a URL that cannot be opened is an error", err);
+    }
 }

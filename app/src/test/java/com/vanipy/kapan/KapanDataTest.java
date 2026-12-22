@@ -321,4 +321,92 @@ public class KapanDataTest {
 
         assertEquals("an end time extends the window", 1, KapanData.careItems(ctx, now).size());
     }
+
+    @Test
+    public void anEventsFileAloneIsACache() throws Exception {
+        cache("events.json", "{\"events\":[]}");
+
+        assertTrue(KapanData.hasCache(ctx));
+        assertFalse("but not a care cache", KapanData.hasCareCache(ctx));
+    }
+
+    @Test
+    public void theNextAnywhereCanComeFromTheEventsListingToo() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("events.json", "{\"events\":[{\"uid\":\"e\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+        cache("films.json", "{\"films\":[{\"uid\":\"f\",\"start\":\"" + iso(now + 2 * HOUR) + "\"}]}");
+
+        assertEquals("e", KapanData.nextAny(ctx, now).uid);
+    }
+
+    @Test
+    public void aBrokenCareCacheStillLetsTheMarksThrough() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json", "not json");
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"Marked\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+        KapanData.toggleMark(ctx, "e1");
+
+        List<KapanData.Item> items = KapanData.careItems(ctx, now);
+
+        assertEquals("the mark still counts", 1, items.size());
+        assertEquals("e1", items.get(0).uid);
+    }
+
+    @Test
+    public void aMarkedFilmIsListedAsAFilm() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"Marked film\",\"start\":\""
+                        + iso(now + HOUR) + "\"}]}");
+        KapanData.toggleMark(ctx, "f1");
+
+        assertEquals("film", KapanData.careItems(ctx, now).get(0).kind);
+        assertEquals("going (this phone)", KapanData.careItems(ctx, now).get(0).role);
+    }
+
+    @Test
+    public void anUnmarkedItemIsNotPulledIntoTheCareList() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+        KapanData.toggleMark(ctx, "other");
+
+        assertTrue("only marked items join", KapanData.careItems(ctx, now).isEmpty());
+    }
+
+    @Test
+    public void aCareItemThatHasStartedIsNotTheNextOne() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"c1\",\"start\":\"" + iso(now - HOUR) + "\",\"kind\":\"event\"}]}");
+
+        assertNull(KapanData.nextCare(ctx, null, now));
+    }
+
+    @Test
+    public void theNextCareItemPrefersTheSoonerOneOfTheSameKind() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"late\",\"start\":\"" + iso(now + 3 * HOUR) + "\",\"kind\":\"event\"},"
+                        + "{\"uid\":\"soon\",\"start\":\"" + iso(now + HOUR) + "\",\"kind\":\"event\"}]}");
+
+        assertEquals("soon", KapanData.nextCare(ctx, "event", now).uid);
+    }
+
+    @Test
+    public void aDateWithNoMillisecondsIsStillRead() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"start\":\"2027-01-02T03:04:05Z\"}]}");
+
+        assertTrue("the second accepted form is read",
+                KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0).start > 0);
+    }
+
+    @Test
+    public void aMissingDateIsNoDate() throws Exception {
+        cache("events.json", "{\"events\":[{\"uid\":\"e1\"}]}");
+
+        assertEquals(0L, KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0).start);
+    }
 }
