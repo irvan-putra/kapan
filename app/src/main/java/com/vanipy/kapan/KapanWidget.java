@@ -109,7 +109,7 @@ public class KapanWidget extends AppWidgetProvider {
         mgr.updateAppWidget(id, views);
     }
 
-    private static String shortName(String title) {
+    static String shortName(String title) {
         if (title == null) return "";
         return title.length() <= 14 ? title : title.substring(0, 13) + "…";
     }
