@@ -166,13 +166,14 @@ public final class KapanData {
 
     /** Next care item still ahead of now; kind null means any kind. */
     public static Item nextCare(Context ctx, String kind, long nowMillis) {
-        Item best = null;
+        // careItems answers soonest-first, so the first one still ahead is the next one; nothing
+        // later in the list can beat it.
         for (Item it : careItems(ctx, nowMillis)) {
             if (it.start <= nowMillis) continue;
             if (kind != null && !kind.equals(it.kind)) continue;
-            if (best == null || it.start < best.start) best = it;
+            return it;
         }
-        return best;
+        return null;
     }
 
     /** Download both listings into the cache. Returns an error text or null. */

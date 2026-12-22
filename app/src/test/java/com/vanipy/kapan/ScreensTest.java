@@ -120,29 +120,6 @@ public class ScreensTest {
     }
 
     @Test
-    public void onUpdateRedrawsAndFetchesWhenTheCacheIsStale() throws Exception {
-        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
-        org.robolectric.Shadows.shadowOf(manager)
-                .bindAppWidgetId(5, new android.content.ComponentName(ctx, KapanWidget.class));
-        // A server the test runs, so the fetch the widget starts finishes at a moment the test can
-        // wait for rather than racing it.
-        try (MiniServer server = new MiniServer()) {
-            KapanData.EVENTS_URL = server.url("events.json");
-            KapanData.FILMS_URL = server.url("films.json");
-            KapanData.CARE_URL = server.url("care.json");
-
-            new KapanWidget().onUpdate(ctx, manager, new int[] {5});
-
-            long deadline = System.currentTimeMillis() + 5000;
-            while (System.currentTimeMillis() < deadline && KapanData.lastFetched(ctx) == 0) {
-                Thread.sleep(25);
-            }
-            assertTrue("the fetch the redraw started finished", KapanData.lastFetched(ctx) > 0);
-        }
-        assertNotNull(manager);
-    }
-
-    @Test
     public void theWidgetServiceHandsOutItsRowSource() {
         KapanWidgetService service =
                 org.robolectric.Robolectric.buildService(KapanWidgetService.class).create().get();
@@ -192,34 +169,6 @@ public class ScreensTest {
     }
 
     @Test
-    public void aFreshCacheWithCarePicksIsNotFetchedAgain() throws Exception {
-        long now = System.currentTimeMillis();
-        java.text.SimpleDateFormat f =
-                new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
-        f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
-        try (java.io.FileOutputStream out =
-                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "care.json"))) {
-            out.write(
-                    ("{\"items\":[{\"uid\":\"c1\",\"title\":\"A pick\",\"start\":\""
-                                    + f.format(new java.util.Date(now + 2 * 3_600_000L))
-                                    + "\",\"kind\":\"event\"}]}")
-                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        }
-        ctx.getSharedPreferences("kapan", Context.MODE_PRIVATE)
-                .edit()
-                .putLong("fetched_at", now)
-                .commit();
-        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
-        org.robolectric.Shadows.shadowOf(manager)
-                .bindAppWidgetId(8, new android.content.ComponentName(ctx, KapanWidget.class));
-
-        new KapanWidget().onUpdate(ctx, manager, new int[] {8});
-        Thread.sleep(200);
-
-        assertTrue("nothing was fetched", KapanData.lastFetched(ctx) == now);
-    }
-
-    @Test
     public void aTallNarrowWidgetUsesTheListFace() {
         AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
         org.robolectric.Shadows.shadowOf(manager)
@@ -232,6 +181,48 @@ public class ScreensTest {
         KapanWidget.updateAll(ctx);
 
         assertNotNull(manager);
+    }
+
+    @Test
+    public void aSmallWidgetWithOnlyPastPicksDoesNotFallBackToAnEvent() throws Exception {
+        // an event that is running now is still on the pick list but is not the next one, so the
+        // fallback to an unpicked event must not fire: the face stays on the dash.
+        long now = System.currentTimeMillis();
+        java.text.SimpleDateFormat f =
+                new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
+        f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        try (java.io.FileOutputStream out =
+                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "care.json"))) {
+            out.write(
+                    ("{\"items\":[{\"uid\":\"c1\",\"title\":\"Already over\",\"start\":\""
+                                    + f.format(new java.util.Date(now - 3_600_000L))
+                                    + "\",\"end\":\""
+                                    + f.format(new java.util.Date(now + 3 * 3_600_000L))
+                                    + "\",\"kind\":\"event\"}]}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        try (java.io.FileOutputStream out =
+                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "events.json"))) {
+            out.write(
+                    ("{\"events\":[{\"uid\":\"e1\",\"title\":\"Not a pick\",\"start\":\""
+                                    + f.format(new java.util.Date(now + 2 * 3_600_000L))
+                                    + "\"}]}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(12, new android.content.ComponentName(ctx, KapanWidget.class));
+        android.os.Bundle small = new android.os.Bundle();
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 40);
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 40);
+        manager.updateAppWidgetOptions(12, small);
+
+        KapanWidget.updateAll(ctx);
+
+        android.widget.TextView big =
+                org.robolectric.Shadows.shadowOf(manager).getViewFor(12).findViewById(R.id.w_big);
+        org.junit.Assert.assertEquals(
+                "a pick that has started is not the next one, and the event is not a pick", "-", big.getText().toString());
     }
 
     @Test

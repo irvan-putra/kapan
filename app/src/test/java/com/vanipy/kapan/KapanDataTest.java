@@ -366,6 +366,17 @@ public class KapanDataTest {
     }
 
     @Test
+    public void aFeedEntryWithNoIdIsNeverPulledInByAMark() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("events.json",
+                "{\"events\":[{\"title\":\"No id at all\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+        KapanData.toggleMark(ctx, "e1");
+
+        assertTrue("an entry with no id cannot be the one that was marked",
+                KapanData.careItems(ctx, now).isEmpty());
+    }
+
+    @Test
     public void anUnmarkedItemIsNotPulledIntoTheCareList() throws Exception {
         long now = 1_800_000_000_000L;
         cache("events.json",
