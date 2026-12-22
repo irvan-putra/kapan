@@ -391,4 +391,35 @@ public class MainActivityTest {
         assertTrue(hasText(a, "Film one"));
         assertTrue(hasText(a, "Film two"));
     }
+
+    @Test
+    public void aStaleCacheIsRefreshedOnOpenWithoutSayingItFailed() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"A meetup\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR) + "\"}]}");
+        // Old enough to refresh, and the refresh cannot reach a server.
+        ctx.getSharedPreferences("kapan", Context.MODE_PRIVATE)
+                .edit()
+                .putLong("fetched_at", System.currentTimeMillis() - 48 * HOUR)
+                .commit();
+
+        Activity a = open();
+        Thread.sleep(400);
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                .idleFor(java.time.Duration.ofSeconds(2));
+
+        assertNull("an automatic refresh does not shout about failing",
+                org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+        assertTrue("and the saved data stays on screen", hasText(a, "A meetup"));
+    }
+
+    @Test
+    public void aCacheWithNoFetchDateStillSaysWhenItIsFrom() throws Exception {
+        cache("films.json", "{\"films\":[]}");
+
+        Activity a = open();
+
+        assertTrue("a cache with no date still reports itself: " + firstStatus(a),
+                firstStatus(a).startsWith("updated"));
+    }
 }
