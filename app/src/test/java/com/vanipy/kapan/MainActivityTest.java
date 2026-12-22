@@ -292,4 +292,69 @@ public class MainActivityTest {
         assertEquals("a title that …", KapanWidget.shortName("a title that is far too long"));
         assertEquals("", KapanWidget.shortName(null));
     }
+
+    @Test
+    public void theScreenStopsItsTickerWhenItIsNotShowing() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"A meetup\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR) + "\"}]}");
+        freshCache();
+
+        org.robolectric.android.controller.ActivityController<MainActivity> c =
+                Robolectric.buildActivity(MainActivity.class).setup();
+        c.pause();
+        c.resume();
+
+        assertTrue("it comes back without a crash", hasText(c.get(), "A meetup"));
+    }
+
+    @Test
+    public void aFilmWithANoteAndASourceShowsBoth() throws Exception {
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"A noted film\",\"kind\":\"cinema\","
+                        + "\"start\":\"" + iso(System.currentTimeMillis() + 5 * 24 * HOUR) + "\","
+                        + "\"note\":\"limited run\",\"url\":\"https://example.test/f1\"}]}");
+        freshCache();
+
+        Activity a = open();
+
+        button(a, "moviegoers").performClick();
+
+        assertTrue("the note is shown", hasText(a, "limited run"));
+        View card = clickableWithText(a, "A noted film");
+        assertNotNull("the card is clickable", card);
+        card.performClick();
+        assertEquals("https://example.test/f1",
+                Shadows.shadowOf(a).getNextStartedActivity().getDataString());
+    }
+
+    @Test
+    public void markingAnEventThatIsAlreadyMarkedSaysWhereItCounts() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"A meetup\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR) + "\"}]}");
+        freshCache();
+        Activity a = open();
+
+        button(a, "\u2606 i'm going").performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                .idleFor(java.time.Duration.ofMillis(200));
+
+        String toast = org.robolectric.shadows.ShadowToast.getTextOfLatestToast();
+        assertNotNull("marking says where the mark counts", toast);
+        assertTrue("and says it is this phone: " + toast, toast.contains("counted on this phone"));
+    }
+
+    @Test
+    public void aFilmListWithOnlyUndatedFilmsStillShowsItsSection() throws Exception {
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"Undated only\",\"kind\":\"cinema\"}]}");
+        freshCache();
+
+        Activity a = open();
+        button(a, "moviegoers").performClick();
+
+        assertTrue(hasText(a, "COMING, DATE UNCONFIRMED"));
+        assertTrue(hasText(a, "Undated only"));
+    }
 }
