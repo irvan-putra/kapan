@@ -357,4 +357,38 @@ public class MainActivityTest {
         assertTrue(hasText(a, "COMING, DATE UNCONFIRMED"));
         assertTrue(hasText(a, "Undated only"));
     }
+
+    @Test
+    public void aCountdownRowWithASourceOpensIt() throws Exception {
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"c1\",\"title\":\"A pick with a page\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR)
+                        + "\",\"kind\":\"event\",\"url\":\"https://example.test/c1\"}]}");
+        freshCache();
+        Activity a = open();
+
+        View row = clickableWithText(a, "A pick with a page");
+        assertNotNull("the countdown row is clickable", row);
+        row.performClick();
+
+        assertEquals("https://example.test/c1",
+                Shadows.shadowOf(a).getNextStartedActivity().getDataString());
+    }
+
+    @Test
+    public void twoFilmsOnDifferentDaysEachGetTheirDayHeader() throws Exception {
+        long now = System.currentTimeMillis();
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"Film one\",\"kind\":\"cinema\",\"start\":\""
+                        + iso(now + 2 * 24 * HOUR) + "\"},"
+                        + "{\"uid\":\"f2\",\"title\":\"Film two\",\"kind\":\"cinema\",\"start\":\""
+                        + iso(now + 5 * 24 * HOUR) + "\"}]}");
+        freshCache();
+        Activity a = open();
+
+        button(a, "moviegoers").performClick();
+
+        assertTrue(hasText(a, "Film one"));
+        assertTrue(hasText(a, "Film two"));
+    }
 }

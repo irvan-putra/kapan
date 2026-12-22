@@ -281,4 +281,44 @@ public class KapanDataTest {
         assertEquals("If-None-Match", KapanData.conditional("etag", "date", true)[0]);
         assertEquals("If-Modified-Since", KapanData.conditional("", "date", true)[0]);
     }
+
+    @Test
+    public void anEventWithAnUnreadableDateIsUndatedRatherThanDropped() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"Bad date\",\"start\":\"not-a-date\"}]}");
+
+        KapanData.Item it = KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0);
+
+        assertEquals("an unreadable date reads as no date", 0L, it.start);
+        assertEquals("", it.when);
+    }
+
+    @Test
+    public void anOrganizerThatIsTheWordNullIsNotATag() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"organizer\":\"null\",\"source\":\"luma\"}]}");
+
+        assertEquals("luma", KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0).tags);
+    }
+
+    @Test
+    public void aDateOnlyCareItemKeepsItsWindowForMostOfADay() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"c1\",\"start\":\"" + iso(now - 5 * HOUR)
+                        + "\",\"date_only\":true}]}");
+
+        assertEquals("a date-only item is still on today after five hours", 1,
+                KapanData.careItems(ctx, now).size());
+    }
+
+    @Test
+    public void anItemWithAnEndTimeIsUpUntilThatEnd() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"c1\",\"start\":\"" + iso(now - 5 * HOUR)
+                        + "\",\"end\":\"" + iso(now + 5 * HOUR) + "\"}]}");
+
+        assertEquals("an end time extends the window", 1, KapanData.careItems(ctx, now).size());
+    }
 }
