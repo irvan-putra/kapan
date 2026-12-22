@@ -33,11 +33,11 @@ jobs:
         run: chmod +x ./gradlew
       - name: Unit tests under coverage, then the report
         run: ./gradlew --no-daemon testDebugUnitTest jacocoTestReport
-      # Reporting only until the suite reaches 100%; then this step loses the `|| true` and fails
-      # the run.
+      # The suite is at 100% on all four measures, so this step now fails the run: nothing may
+      # drop, nothing may sit at zero, and a file that gains coverage must bring the record with it.
       - name: Coverage gate
         if: always()
-        run: python3 tools/coverage-ratchet.py || true
+        run: python3 tools/coverage-ratchet.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
