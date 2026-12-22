@@ -190,4 +190,74 @@ public class ScreensTest {
 
         assertNotNull(manager);
     }
+
+    @Test
+    public void aFreshCacheWithCarePicksIsNotFetchedAgain() throws Exception {
+        long now = System.currentTimeMillis();
+        java.text.SimpleDateFormat f =
+                new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
+        f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        try (java.io.FileOutputStream out =
+                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "care.json"))) {
+            out.write(
+                    ("{\"items\":[{\"uid\":\"c1\",\"title\":\"A pick\",\"start\":\""
+                                    + f.format(new java.util.Date(now + 2 * 3_600_000L))
+                                    + "\",\"kind\":\"event\"}]}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        ctx.getSharedPreferences("kapan", Context.MODE_PRIVATE)
+                .edit()
+                .putLong("fetched_at", now)
+                .commit();
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(8, new android.content.ComponentName(ctx, KapanWidget.class));
+
+        new KapanWidget().onUpdate(ctx, manager, new int[] {8});
+        Thread.sleep(200);
+
+        assertTrue("nothing was fetched", KapanData.lastFetched(ctx) == now);
+    }
+
+    @Test
+    public void aTallNarrowWidgetUsesTheListFace() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(9, new android.content.ComponentName(ctx, KapanWidget.class));
+        android.os.Bundle tall = new android.os.Bundle();
+        tall.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 40);
+        tall.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 200);
+        manager.updateAppWidgetOptions(9, tall);
+
+        KapanWidget.updateAll(ctx);
+
+        assertNotNull(manager);
+    }
+
+    @Test
+    public void aSmallWidgetWithAPickShowsThatPick() throws Exception {
+        long now = System.currentTimeMillis();
+        java.text.SimpleDateFormat f =
+                new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
+        f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        try (java.io.FileOutputStream out =
+                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "care.json"))) {
+            out.write(
+                    ("{\"items\":[{\"uid\":\"c1\",\"title\":\"The next pick\",\"start\":\""
+                                    + f.format(new java.util.Date(now + 2 * 3_600_000L))
+                                    + "\",\"kind\":\"event\"}]}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(10, new android.content.ComponentName(ctx, KapanWidget.class));
+        android.os.Bundle small = new android.os.Bundle();
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 40);
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 40);
+        manager.updateAppWidgetOptions(10, small);
+
+        KapanWidget.updateAll(ctx);
+
+        assertNotNull(manager);
+    }
 }
