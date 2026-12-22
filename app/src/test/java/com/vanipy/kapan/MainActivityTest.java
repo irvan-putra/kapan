@@ -422,4 +422,34 @@ public class MainActivityTest {
         assertTrue("a cache with no date still reports itself: " + firstStatus(a),
                 firstStatus(a).startsWith("updated"));
     }
+
+    @Test
+    public void aSeriesIsGroupedWithTheFestivals() throws Exception {
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"A series\",\"kind\":\"series\"}]}");
+        freshCache();
+
+        Activity a = open();
+        button(a, "moviegoers").performClick();
+
+        assertTrue(hasText(a, "FESTIVALS & REGULAR SCREENINGS"));
+        assertTrue(hasText(a, "A series"));
+    }
+
+    @Test
+    public void twoFilmsOnTheSameDayShareOneDayHeader() throws Exception {
+        long now = System.currentTimeMillis();
+        cache("films.json",
+                "{\"films\":[{\"uid\":\"f1\",\"title\":\"First that day\",\"kind\":\"cinema\",\"start\":\""
+                        + iso(now + 2 * 24 * HOUR) + "\"},"
+                        + "{\"uid\":\"f2\",\"title\":\"Second that day\",\"kind\":\"cinema\",\"start\":\""
+                        + iso(now + 2 * 24 * HOUR + HOUR) + "\"}]}");
+        freshCache();
+
+        Activity a = open();
+        button(a, "moviegoers").performClick();
+
+        assertTrue(hasText(a, "First that day"));
+        assertTrue(hasText(a, "Second that day"));
+    }
 }

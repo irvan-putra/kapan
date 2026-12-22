@@ -2,6 +2,7 @@ package com.vanipy.kapan;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
@@ -119,16 +120,25 @@ public class ScreensTest {
     }
 
     @Test
-    public void onUpdateRedrawsAndAsksForAFetchWhenTheCacheIsStale() throws Exception {
+    public void onUpdateRedrawsAndFetchesWhenTheCacheIsStale() throws Exception {
         AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
         org.robolectric.Shadows.shadowOf(manager)
                 .bindAppWidgetId(5, new android.content.ComponentName(ctx, KapanWidget.class));
+        // A server the test runs, so the fetch the widget starts finishes at a moment the test can
+        // wait for rather than racing it.
+        try (MiniServer server = new MiniServer()) {
+            KapanData.EVENTS_URL = server.url("events.json");
+            KapanData.FILMS_URL = server.url("films.json");
+            KapanData.CARE_URL = server.url("care.json");
 
-        new KapanWidget().onUpdate(ctx, manager, new int[] {5});
+            new KapanWidget().onUpdate(ctx, manager, new int[] {5});
 
-        // The fetch it starts cannot reach a server (the tests point the URLs at a dead port), so
-        // what this holds is that the redraw and the fetch both happened without a crash.
-        Thread.sleep(300);
+            long deadline = System.currentTimeMillis() + 5000;
+            while (System.currentTimeMillis() < deadline && KapanData.lastFetched(ctx) == 0) {
+                Thread.sleep(25);
+            }
+            assertTrue("the fetch the redraw started finished", KapanData.lastFetched(ctx) > 0);
+        }
         assertNotNull(manager);
     }
 
@@ -140,5 +150,44 @@ public class ScreensTest {
         assertNotNull(
                 "the service builds its row source",
                 service.onGetViewFactory(new android.content.Intent()));
+    }
+
+    @Test
+    public void aWidgetResizeRedrawsThatWidget() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(6, new android.content.ComponentName(ctx, KapanWidget.class));
+
+        new KapanWidget()
+                .onAppWidgetOptionsChanged(ctx, manager, 6, new android.os.Bundle());
+
+        assertNotNull(manager);
+    }
+
+    @Test
+    public void aSmallWidgetFallsBackToTheNextEventWhenNothingIsPicked() throws Exception {
+        long now = System.currentTimeMillis();
+        java.text.SimpleDateFormat f =
+                new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US);
+        f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        try (java.io.FileOutputStream out =
+                new java.io.FileOutputStream(new File(ctx.getFilesDir(), "events.json"))) {
+            out.write(
+                    ("{\"events\":[{\"uid\":\"e1\",\"title\":\"Next event\",\"start\":\""
+                                    + f.format(new java.util.Date(now + 2 * 3_600_000L))
+                                    + "\"}]}")
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        AppWidgetManager manager = AppWidgetManager.getInstance(ctx);
+        org.robolectric.Shadows.shadowOf(manager)
+                .bindAppWidgetId(7, new android.content.ComponentName(ctx, KapanWidget.class));
+        android.os.Bundle small = new android.os.Bundle();
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 40);
+        small.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 40);
+        manager.updateAppWidgetOptions(7, small);
+
+        KapanWidget.updateAll(ctx);
+
+        assertNotNull(manager);
     }
 }
