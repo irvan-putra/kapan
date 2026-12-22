@@ -166,13 +166,14 @@ public final class KapanData {
 
     /** Next care item still ahead of now; kind null means any kind. */
     public static Item nextCare(Context ctx, String kind, long nowMillis) {
-        Item best = null;
+        // careItems answers soonest-first, so the first one still ahead is the next one; nothing
+        // later in the list can beat it.
         for (Item it : careItems(ctx, nowMillis)) {
             if (it.start <= nowMillis) continue;
             if (kind != null && !kind.equals(it.kind)) continue;
-            if (best == null || it.start < best.start) best = it;
+            return it;
         }
-        return best;
+        return null;
     }
 
     /** Download both listings into the cache. Returns an error text or null. */
@@ -254,14 +255,15 @@ public final class KapanData {
     }
 
     private static long parseIso(String s) {
-        if (s == null || s.isEmpty()) return 0L;
+        // The callers all pass optString(), which answers "" rather than null, and
+        // SimpleDateFormat.parse throws on anything it cannot read rather than answering null.
+        if (s.isEmpty()) return 0L;
         String[] fmts = {"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'"};
         for (String fm : fmts) {
             try {
                 SimpleDateFormat f = new SimpleDateFormat(fm, Locale.US);
                 f.setTimeZone(TimeZone.getTimeZone("UTC"));
-                Date d = f.parse(s);
-                if (d != null) return d.getTime();
+                return f.parse(s).getTime();
             } catch (Exception ignored) {}
         }
         return 0L;

@@ -1,41 +1,41 @@
 {
  "totals": {
-  "instructions": 335,
-  "branches": 30,
-  "functions": 9,
-  "lines": 45
+  "instructions": 3251,
+  "branches": 276,
+  "functions": 82,
+  "lines": 601
  },
  "files": {
   "instructions": {
-   "com/vanipy/kapan/Format.java": 297,
-   "com/vanipy/kapan/KapanData.java": 38,
-   "com/vanipy/kapan/KapanWidget.java": 0,
-   "com/vanipy/kapan/KapanWidgetService.java": 0,
-   "com/vanipy/kapan/MainActivity.java": 0,
-   "com/vanipy/kapan/Ui.java": 0
+   "com/vanipy/kapan/Format.java": 334,
+   "com/vanipy/kapan/KapanData.java": 1170,
+   "com/vanipy/kapan/KapanWidget.java": 301,
+   "com/vanipy/kapan/KapanWidgetService.java": 199,
+   "com/vanipy/kapan/MainActivity.java": 1201,
+   "com/vanipy/kapan/Ui.java": 46
   },
   "branches": {
-   "com/vanipy/kapan/Format.java": 20,
-   "com/vanipy/kapan/KapanData.java": 10,
-   "com/vanipy/kapan/KapanWidget.java": 0,
-   "com/vanipy/kapan/KapanWidgetService.java": 0,
-   "com/vanipy/kapan/MainActivity.java": 0
+   "com/vanipy/kapan/Format.java": 24,
+   "com/vanipy/kapan/KapanData.java": 150,
+   "com/vanipy/kapan/KapanWidget.java": 24,
+   "com/vanipy/kapan/KapanWidgetService.java": 10,
+   "com/vanipy/kapan/MainActivity.java": 68
   },
   "functions": {
-   "com/vanipy/kapan/Format.java": 8,
-   "com/vanipy/kapan/KapanData.java": 1,
-   "com/vanipy/kapan/KapanWidget.java": 0,
-   "com/vanipy/kapan/KapanWidgetService.java": 0,
-   "com/vanipy/kapan/MainActivity.java": 0,
-   "com/vanipy/kapan/Ui.java": 0
+   "com/vanipy/kapan/Format.java": 9,
+   "com/vanipy/kapan/KapanData.java": 23,
+   "com/vanipy/kapan/KapanWidget.java": 11,
+   "com/vanipy/kapan/KapanWidgetService.java": 14,
+   "com/vanipy/kapan/MainActivity.java": 22,
+   "com/vanipy/kapan/Ui.java": 3
   },
   "lines": {
-   "com/vanipy/kapan/Format.java": 40,
-   "com/vanipy/kapan/KapanData.java": 5,
-   "com/vanipy/kapan/KapanWidget.java": 0,
-   "com/vanipy/kapan/KapanWidgetService.java": 0,
-   "com/vanipy/kapan/MainActivity.java": 0,
-   "com/vanipy/kapan/Ui.java": 0
+   "com/vanipy/kapan/Format.java": 44,
+   "com/vanipy/kapan/KapanData.java": 197,
+   "com/vanipy/kapan/KapanWidget.java": 59,
+   "com/vanipy/kapan/KapanWidgetService.java": 40,
+   "com/vanipy/kapan/MainActivity.java": 253,
+   "com/vanipy/kapan/Ui.java": 8
   }
  }
 }

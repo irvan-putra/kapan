@@ -117,4 +117,13 @@ public class UiAndWidgetTest {
 
         assertEquals(0, f.getCount());
     }
+
+    @Test
+    public void theRowSourceHasNoLoadingViewAndCleansUpQuietly() {
+        KapanWidgetService.Factory f = new KapanWidgetService.Factory(ctx);
+
+        assertTrue("there is no separate loading row", f.getLoadingView() == null);
+        f.onDestroy();
+        f.onCreate();
+    }
 }

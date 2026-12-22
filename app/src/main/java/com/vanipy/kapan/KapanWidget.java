@@ -26,13 +26,17 @@ public class KapanWidget extends AppWidgetProvider {
 
     private static final long FETCH_IF_OLDER_MS = 3L * 3_600_000L;
 
+    // Where the download runs. Production starts a thread; a test runs the same work inline so the
+    // hand-back at the end is proven at a moment the test can see, rather than raced.
+    static java.util.concurrent.Executor background = task -> new Thread(task).start();
+
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
         renderAll(ctx, mgr, ids);
         if (System.currentTimeMillis() - KapanData.lastFetched(ctx) > FETCH_IF_OLDER_MS
                 || !KapanData.hasCareCache(ctx)) {
             PendingResult pending = goAsync();
-            new Thread(() -> {
+            background.execute(() -> {
                 try {
                     KapanData.fetch(ctx);
                     AppWidgetManager m = AppWidgetManager.getInstance(ctx);
@@ -41,7 +45,7 @@ public class KapanWidget extends AppWidgetProvider {
                 } finally {
                     pending.finish();
                 }
-            }).start();
+            });
         }
     }
 
@@ -109,7 +113,7 @@ public class KapanWidget extends AppWidgetProvider {
         mgr.updateAppWidget(id, views);
     }
 
-    private static String shortName(String title) {
+    static String shortName(String title) {
         if (title == null) return "";
         return title.length() <= 14 ? title : title.substring(0, 13) + "…";
     }

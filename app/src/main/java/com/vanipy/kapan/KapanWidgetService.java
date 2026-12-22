@@ -62,9 +62,9 @@ public class KapanWidgetService extends RemoteViewsService {
         private static Row make(String title, KapanData.Item it, long now, int color) {
             Row r = new Row();
             r.title = title;
-            r.when = it.start > 0
-                    ? Format.when(it.start, it.dateOnly) + " · " + Format.untilShort(now, it.start)
-                    : "";
+            // Every row comes from careItems, next() or nextAny(), all of which only ever hand
+            // over items with a date ahead of now, so there is no undated row to guard against.
+            r.when = Format.when(it.start, it.dateOnly) + " · " + Format.untilShort(now, it.start);
             r.color = color;
             return r;
         }

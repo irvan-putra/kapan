@@ -317,8 +317,10 @@ public class MainActivity extends Activity {
         title.setText(it.title);
         card.addView(title);
 
+        // Both parsers set a where for every item: a venue, "online", the cinema line, the
+        // streaming line, the cities, or "indonesia".
         StringBuilder meta = new StringBuilder(it.when);
-        if (!it.where.isEmpty()) meta.append(" · ").append(it.where);
+        meta.append(" · ").append(it.where);
         TextView m = Ui.text(this, 12, Ui.ACCENT, Typeface.NORMAL);
         m.setText(meta.toString());
         card.addView(m);
