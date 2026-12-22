@@ -438,4 +438,26 @@ public class KapanDataTest {
         assertEquals("film-soon", KapanData.nextCare(ctx, "film", now).uid);
         assertEquals("event", KapanData.nextCare(ctx, null, now).uid);
     }
+
+    @Test
+    public void anEventListedLaterFirstStillFindsTheSoonerOne() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"later\",\"start\":\"" + iso(now + 3 * HOUR) + "\"},"
+                        + "{\"uid\":\"sooner\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+
+        assertEquals("sooner", KapanData.next(ctx, KapanData.AUD_DEVELOPERS, now).uid);
+    }
+
+    @Test
+    public void aCareItemWithNoUidIsStillListed() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"title\":\"No uid here\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+
+        List<KapanData.Item> items = KapanData.careItems(ctx, now);
+
+        assertEquals(1, items.size());
+        assertEquals("", items.get(0).uid);
+    }
 }

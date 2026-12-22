@@ -497,4 +497,17 @@ public class MainActivityTest {
         assertNull("and nothing is said about counting it",
                 org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
     }
+
+    @Test
+    public void aFilmWithNoUidGetsNoMarkButton() throws Exception {
+        cache("films.json",
+                "{\"films\":[{\"title\":\"A film with no uid\",\"kind\":\"cinema\"}]}");
+        freshCache();
+
+        Activity a = open();
+        button(a, "moviegoers").performClick();
+
+        assertTrue("the film is listed", hasText(a, "A film with no uid"));
+        assertNull("but there is nothing to mark", button(a, "\u2606 i'm going"));
+    }
 }

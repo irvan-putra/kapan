@@ -254,14 +254,15 @@ public final class KapanData {
     }
 
     private static long parseIso(String s) {
-        if (s == null || s.isEmpty()) return 0L;
+        // The callers all pass optString(), which answers "" rather than null, and
+        // SimpleDateFormat.parse throws on anything it cannot read rather than answering null.
+        if (s.isEmpty()) return 0L;
         String[] fmts = {"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'"};
         for (String fm : fmts) {
             try {
                 SimpleDateFormat f = new SimpleDateFormat(fm, Locale.US);
                 f.setTimeZone(TimeZone.getTimeZone("UTC"));
-                Date d = f.parse(s);
-                if (d != null) return d.getTime();
+                return f.parse(s).getTime();
             } catch (Exception ignored) {}
         }
         return 0L;
