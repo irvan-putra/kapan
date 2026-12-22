@@ -31,9 +31,11 @@ public final class KapanData {
     public static final String AUD_DEVELOPERS = "developers";
     public static final String AUD_MOVIEGOERS = "moviegoers";
 
-    private static final String EVENTS_URL = "https://vanipy.com/kapan/events.json";
-    private static final String FILMS_URL = "https://vanipy.com/kapan/films.json";
-    private static final String CARE_URL = "https://vanipy.com/kapan/care.json";
+    // Not final: a test points them at a server it runs itself, so the download path is exercised
+    // against real HTTP rather than a stand-in. Production never reassigns them.
+    static String EVENTS_URL = "https://vanipy.com/kapan/events.json";
+    static String FILMS_URL = "https://vanipy.com/kapan/films.json";
+    static String CARE_URL = "https://vanipy.com/kapan/care.json";
     private static final String PREFS = "kapan";
     private static final String KEY_FETCHED = "fetched_at";
     private static final String KEY_MARKED = "marked_uids";
