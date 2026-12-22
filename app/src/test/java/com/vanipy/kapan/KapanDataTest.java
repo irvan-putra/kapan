@@ -409,4 +409,33 @@ public class KapanDataTest {
 
         assertEquals(0L, KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0).start);
     }
+
+    @Test
+    public void anEmptyDateStringIsNoDate() throws Exception {
+        cache("events.json", "{\"events\":[{\"uid\":\"e1\",\"start\":\"\"}]}");
+
+        assertEquals(0L, KapanData.items(ctx, KapanData.AUD_DEVELOPERS).get(0).start);
+    }
+
+    @Test
+    public void anUndatedItemIsNeverTheNextOne() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"undated\"},"
+                        + "{\"uid\":\"later\",\"start\":\"" + iso(now + HOUR) + "\"}]}");
+
+        assertEquals("later", KapanData.next(ctx, KapanData.AUD_DEVELOPERS, now).uid);
+    }
+
+    @Test
+    public void theNextCareItemSkipsTheOtherKindsAndTheLaterOnes() throws Exception {
+        long now = 1_800_000_000_000L;
+        cache("care.json",
+                "{\"items\":[{\"uid\":\"event\",\"start\":\"" + iso(now + HOUR) + "\",\"kind\":\"event\"},"
+                        + "{\"uid\":\"film-late\",\"start\":\"" + iso(now + 3 * HOUR) + "\",\"kind\":\"film\"},"
+                        + "{\"uid\":\"film-soon\",\"start\":\"" + iso(now + 2 * HOUR) + "\",\"kind\":\"film\"}]}");
+
+        assertEquals("film-soon", KapanData.nextCare(ctx, "film", now).uid);
+        assertEquals("event", KapanData.nextCare(ctx, null, now).uid);
+    }
 }
