@@ -1,6 +1,7 @@
 package com.vanipy.kapan;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -451,5 +452,49 @@ public class MainActivityTest {
 
         assertTrue(hasText(a, "First that day"));
         assertTrue(hasText(a, "Second that day"));
+    }
+
+    @Test
+    public void aManualRefreshThatWorksSaysNothing() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"A meetup\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR) + "\"}]}");
+        freshCache();
+        Activity a = open();
+        try (MiniServer server = new MiniServer()) {
+            KapanData.EVENTS_URL = server.url("events.json");
+            KapanData.FILMS_URL = server.url("films.json");
+            KapanData.CARE_URL = server.url("care.json");
+
+            button(a, "refresh").performClick();
+            long deadline = System.currentTimeMillis() + 5000;
+            while (System.currentTimeMillis() < deadline
+                    && !hasText(a, "tap refresh for the latest")) {
+                Thread.sleep(25);
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                        .idleFor(java.time.Duration.ofMillis(50));
+            }
+        }
+
+        assertNull("a refresh that worked does not complain",
+                org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test
+    public void takingAMarkBackSaysNothingAboutCounting() throws Exception {
+        cache("events.json",
+                "{\"events\":[{\"uid\":\"e1\",\"title\":\"A meetup\",\"start\":\""
+                        + iso(System.currentTimeMillis() + 2 * HOUR) + "\"}]}");
+        freshCache();
+        KapanData.toggleMark(ctx, "e1");
+        Activity a = open();
+
+        button(a, "\u2605 going").performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                .idleFor(java.time.Duration.ofMillis(200));
+
+        assertFalse("the mark is gone", KapanData.isMarked(ctx, "e1"));
+        assertNull("and nothing is said about counting it",
+                org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
     }
 }
