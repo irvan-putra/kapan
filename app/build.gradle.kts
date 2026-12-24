@@ -78,7 +78,7 @@ dependencies {
 // The measured classes are the ones the build actually writes, read from the directory rather than
 // a guessed path. R and BuildConfig are generated from the manifest and resources, not written in
 // this repo, so they are the only classes left out.
-jacoco { toolVersion = "0.8.12" }
+jacoco { toolVersion = "0.8.16" }
 
 val appClasses = fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) {
     include("com/vanipy/kapan/**")
