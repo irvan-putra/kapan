@@ -63,6 +63,27 @@ android {
                     setIncludeNoLocationClasses(true)
                     setExcludes(listOf("jdk.internal.*"))
                 }
+                // Robolectric resolves the Android framework jar it runs against itself, at test
+                // time, from repo1.maven.org, and a hiccup there reads as every test failing before
+                // an assertion runs (kapan, 24 December 2026: 91 of 113 tests failed with an
+                // IOException inside MavenArtifactFetcher). It fetches from Google's Maven Central
+                // mirror instead, the way unggah, sanggup and menit do, so a flaky origin does not
+                // turn into red tests. With -ProbolectricBundleDir=<dir> it reads the framework jar
+                // from that directory and fetches nothing; tools/bundle_robolectric.py builds the
+                // directory from what a networked test run already resolved, so no version is
+                // written down by hand.
+                it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
+                val bundle = project.findProperty("robolectricBundleDir") as String?
+                if (bundle != null) {
+                    it.systemProperty(
+                        "robolectric.dependency.dir",
+                        rootProject.file(bundle).absolutePath,
+                    )
+                }
             }
         }
     }
