@@ -113,7 +113,11 @@ public class CountdownTest {
         android.widget.Chronometer chrono = v.findViewById(R.id.n_chrono);
         assertEquals(android.view.View.VISIBLE, chrono.getVisibility());
         assertTrue(chrono.isCountDown());
-        assertEquals(start, chrono.getBase());
+        // a boot-clock base, so the number counts down the time left and never 1970 minus now
+        assertEquals(540_000L,
+                Countdown.baseFor(start, start - 540_000L, 1_000L) - 1_000L);
+        assertTrue("base should be elapsedRealtime-based",
+                chrono.getBase() < System.currentTimeMillis());
         assertEquals(android.view.View.GONE, v.findViewById(R.id.n_big).getVisibility());
         assertEquals("time left",
                 ((android.widget.TextView) v.findViewById(R.id.n_label)).getText().toString());

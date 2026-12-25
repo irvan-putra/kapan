@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.SystemClock;
 import android.widget.RemoteViews;
 
 /**
@@ -64,6 +65,15 @@ public final class Countdown {
      * hour count. Null when the layout cannot be built or filled, which is the caller's cue to
      * fall back to the system chronometer.
      */
+    /**
+     * A Chronometer's base is elapsedRealtime, not wall-clock: handing it the deadline itself
+     * renders a count of half a million hours, which is what a device showed. Pure, so the
+     * arithmetic is tested without a clock in the way.
+     */
+    static long baseFor(long deadlineMillis, long nowMillis, long elapsedMillis) {
+        return elapsedMillis + (deadlineMillis - nowMillis);
+    }
+
     static RemoteViews body(Context ctx, long nowMillis, long deadlineMillis, String detail) {
         RemoteViews views;
         try {
@@ -82,7 +92,11 @@ public final class Countdown {
         views.setViewVisibility(R.id.n_big,
                 ticking ? android.view.View.GONE : android.view.View.VISIBLE);
         if (ticking) {
-            views.setChronometer(R.id.n_chrono, deadlineMillis, null, true);
+            // A Chronometer's base is elapsedRealtime, not wall-clock: handing it the deadline
+            // itself renders a count of half a million hours. Convert, so the number counts down
+            // the time actually left.
+            views.setChronometer(R.id.n_chrono,
+                    baseFor(deadlineMillis, nowMillis, SystemClock.elapsedRealtime()), null, true);
             views.setChronometerCountDown(R.id.n_chrono, true);
         } else {
             views.setTextViewText(R.id.n_big, Format.untilShort(nowMillis, deadlineMillis));

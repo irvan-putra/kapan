@@ -1,13 +1,13 @@
 {
  "totals": {
-  "instructions": 3879,
+  "instructions": 3888,
   "branches": 330,
-  "functions": 102,
-  "lines": 743
+  "functions": 103,
+  "lines": 745
  },
  "files": {
   "instructions": {
-   "com/vanipy/kapan/Countdown.java": 249,
+   "com/vanipy/kapan/Countdown.java": 258,
    "com/vanipy/kapan/Format.java": 334,
    "com/vanipy/kapan/KapanData.java": 1277,
    "com/vanipy/kapan/KapanWidget.java": 303,
@@ -24,7 +24,7 @@
    "com/vanipy/kapan/MainActivity.java": 84
   },
   "functions": {
-   "com/vanipy/kapan/Countdown.java": 8,
+   "com/vanipy/kapan/Countdown.java": 9,
    "com/vanipy/kapan/Format.java": 9,
    "com/vanipy/kapan/KapanData.java": 28,
    "com/vanipy/kapan/KapanWidget.java": 11,
@@ -33,7 +33,7 @@
    "com/vanipy/kapan/Ui.java": 3
   },
   "lines": {
-   "com/vanipy/kapan/Countdown.java": 60,
+   "com/vanipy/kapan/Countdown.java": 62,
    "com/vanipy/kapan/Format.java": 44,
    "com/vanipy/kapan/KapanData.java": 217,
    "com/vanipy/kapan/KapanWidget.java": 60,
