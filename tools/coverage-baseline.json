@@ -1,24 +1,24 @@
 {
  "totals": {
-  "instructions": 3620,
-  "branches": 316,
-  "functions": 94,
-  "lines": 691
+  "instructions": 3879,
+  "branches": 330,
+  "functions": 102,
+  "lines": 743
  },
  "files": {
   "instructions": {
    "com/vanipy/kapan/Countdown.java": 249,
    "com/vanipy/kapan/Format.java": 334,
-   "com/vanipy/kapan/KapanData.java": 1170,
+   "com/vanipy/kapan/KapanData.java": 1277,
    "com/vanipy/kapan/KapanWidget.java": 303,
    "com/vanipy/kapan/KapanWidgetService.java": 199,
-   "com/vanipy/kapan/MainActivity.java": 1319,
+   "com/vanipy/kapan/MainActivity.java": 1471,
    "com/vanipy/kapan/Ui.java": 46
   },
   "branches": {
    "com/vanipy/kapan/Countdown.java": 24,
    "com/vanipy/kapan/Format.java": 24,
-   "com/vanipy/kapan/KapanData.java": 150,
+   "com/vanipy/kapan/KapanData.java": 164,
    "com/vanipy/kapan/KapanWidget.java": 24,
    "com/vanipy/kapan/KapanWidgetService.java": 10,
    "com/vanipy/kapan/MainActivity.java": 84
@@ -26,19 +26,19 @@
   "functions": {
    "com/vanipy/kapan/Countdown.java": 8,
    "com/vanipy/kapan/Format.java": 9,
-   "com/vanipy/kapan/KapanData.java": 23,
+   "com/vanipy/kapan/KapanData.java": 28,
    "com/vanipy/kapan/KapanWidget.java": 11,
    "com/vanipy/kapan/KapanWidgetService.java": 14,
-   "com/vanipy/kapan/MainActivity.java": 26,
+   "com/vanipy/kapan/MainActivity.java": 29,
    "com/vanipy/kapan/Ui.java": 3
   },
   "lines": {
    "com/vanipy/kapan/Countdown.java": 60,
    "com/vanipy/kapan/Format.java": 44,
-   "com/vanipy/kapan/KapanData.java": 197,
+   "com/vanipy/kapan/KapanData.java": 217,
    "com/vanipy/kapan/KapanWidget.java": 60,
    "com/vanipy/kapan/KapanWidgetService.java": 40,
-   "com/vanipy/kapan/MainActivity.java": 282,
+   "com/vanipy/kapan/MainActivity.java": 314,
    "com/vanipy/kapan/Ui.java": 8
   }
  }

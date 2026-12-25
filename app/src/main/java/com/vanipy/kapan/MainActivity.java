@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -92,6 +93,7 @@ public class MainActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.addView(page);
         setContentView(scroll);
+        KapanData.useOwnBase(this);
         render();
         if (System.currentTimeMillis() - KapanData.lastFetched(this) > STALE_MS
                 || !KapanData.hasCareCache(this)) {
@@ -167,6 +169,7 @@ public class MainActivity extends Activity {
         rlp.setMargins(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 8));
         content.addView(refresh, rlp);
         addCountdownToggle();
+        addAddressRow();
 
         List<KapanData.Item> items = KapanData.items(this, audience);
         if (items.isEmpty()) {
@@ -201,6 +204,51 @@ public class MainActivity extends Activity {
                 + "every card opens its own source page.");
         Ui.pad(foot, this, 8, 20, 8, 8);
         content.addView(foot);
+    }
+
+    /**
+     * The listings address, where a reader who is not the owner points the app at their own
+     * fork. Empty means kapan's own site, and a bad address says so instead of blanking the
+     * screen: the last one stays in use.
+     */
+    private void addAddressRow() {
+        TextView label = Ui.text(this, 11, Ui.DIM, Typeface.NORMAL);
+        label.setText("listings address - kapan's own site, or your own fork's");
+        Ui.pad(label, this, 8, 6, 8, 0);
+        content.addView(label);
+
+        EditText field = new EditText(this);
+        field.setText(KapanData.base(this));
+        field.setTextSize(12f);
+        field.setSingleLine(true);
+        field.setTextColor(Ui.TEXT);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        content.addView(field, lp);
+
+        Button use = new Button(this);
+        use.setAllCaps(false);
+        use.setTextSize(12f);
+        use.setText("use this address");
+        use.setOnClickListener(v -> applyAddress(field.getText().toString()));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.setMargins(Ui.dp(this, 4), 0, Ui.dp(this, 4), Ui.dp(this, 8));
+        content.addView(use, blp);
+    }
+
+    void applyAddress(String raw) {
+        try {
+            String used = KapanData.setBase(this, raw);
+            Toast.makeText(this, "listings address: " + used, Toast.LENGTH_LONG).show();
+            render();
+            refresh(true);
+        } catch (IllegalArgumentException e) {
+            // nothing is stored and nothing on screen changes: the last address keeps working
+            Toast.makeText(this, e.getMessage() + " - still reading " + KapanData.base(this),
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     /**

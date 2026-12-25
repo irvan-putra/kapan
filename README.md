@@ -39,6 +39,19 @@ moviegoer entries are tracked in `sources.json`: cinema chains (xxi, cgv, cinepo
 
 `app/` builds `com.vanipy.kapan`: the same two tabs over the public listings, cached on the phone for offline reading (a download asks the site "still the same?" with the ETag or date it stored, so an unchanged listing costs one conditional request and no bytes; his review choice 2026-12-11), plus a personal countdown panel (every pick, no cap; published care picks + on-device "i'm going" marks, with a "tell instinct" share to add more). the whole app screen is one scrolling page and a resizable home-screen widget (1x1 circular countdown, larger sizes list every pick in a scrollable list (any that do not fit are a swipe away inside the widget), each with a days-and-hours countdown ("2d 10h", under a day "20h"); the OS redraws a widget about every 30 minutes and on app opens, so widget countdowns restate at each redraw instead of ticking every second). one permission (INTERNET). releases are signed with the kapan key (secrets in this repo's actions secrets; keystore backup in the private cadang repo per the family rule) and gated by patuh.
 
+## your own copy
+
+fork this repository and let your own instinct keep it: it collects the listings and writes
+your own `site/care.json` (the events you are hosting or going to), and the app reads them
+from your fork's site. in the app, the **listings address** under the refresh button is
+where you point it. it defaults to kapan's own site, so nothing changes if you never touch
+it; an address that is not readable (no `http://` or `https://`, or a bare scheme) is
+refused with a message and the last one keeps working, so the screen never goes blank.
+
+your choices stay on your side: which events you care about is your own feed, written by
+your own instinct, not a setting baked into the app, and nothing of the maintainer's events
+or cities is compiled into it.
+
 ## honest limits
 
 - best effort, not exhaustive: an event that is not on a listed source does not appear

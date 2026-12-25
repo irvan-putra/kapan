@@ -36,6 +36,8 @@ public final class KapanData {
     static String EVENTS_URL = "https://vanipy.com/kapan/events.json";
     static String FILMS_URL = "https://vanipy.com/kapan/films.json";
     static String CARE_URL = "https://vanipy.com/kapan/care.json";
+    static final String DEFAULT_BASE = "https://vanipy.com/kapan";
+    private static final String KEY_BASE = "base";
     private static final String PREFS = "kapan";
     private static final String KEY_FETCHED = "fetched_at";
     private static final String KEY_MARKED = "marked_uids";
@@ -85,6 +87,57 @@ public final class KapanData {
     public static boolean hasCache(Context ctx) {
         return new File(ctx.getFilesDir(), "events.json").exists()
                 || new File(ctx.getFilesDir(), "films.json").exists();
+    }
+
+    /**
+     * The site the three listings are read from. Defaults to kapan's own, so nothing changes
+     * for anyone who never sets one; a friend points it at their own fork.
+     */
+    public static String base(Context ctx) {
+        return prefs(ctx).getString(KEY_BASE, DEFAULT_BASE);
+    }
+
+    /**
+     * Points the listings at a site of the reader's own and returns the address in use.
+     * Throws when the address is not one this app can read, and leaves the previous one
+     * untouched so a typo never blanks the screen.
+     */
+    public static String setBase(Context ctx, String raw) {
+        String normalised = normalise(raw);
+        prefs(ctx).edit().putString(KEY_BASE, normalised).apply();
+        applyBase(normalised);
+        return normalised;
+    }
+
+    /** "example.org/kapan/" and "https://example.org/kapan" are the same site; "" is the default. */
+    static String normalise(String raw) {
+        String b = raw == null ? "" : raw.trim();
+        if (b.isEmpty()) return DEFAULT_BASE;
+        if (!b.startsWith("http://") && !b.startsWith("https://")) {
+            throw new IllegalArgumentException("the address must start with http:// or https://");
+        }
+        while (b.endsWith("/")) b = b.substring(0, b.length() - 1);
+        if (b.length() <= "https://".length()) {
+            throw new IllegalArgumentException("the address needs a site, not just the scheme");
+        }
+        return b;
+    }
+
+    /**
+     * Applies a reader's own address. The compiled-in ones stay in place until somebody sets
+     * one, which is what keeps the default path and the tests reading the same addresses they
+     * always did.
+     */
+    static void applyBase(String base) {
+        if (DEFAULT_BASE.equals(base)) return;
+        EVENTS_URL = base + "/events.json";
+        FILMS_URL = base + "/films.json";
+        CARE_URL = base + "/care.json";
+    }
+
+    /** Called when a screen opens, so a saved address takes effect without a restart. */
+    static void useOwnBase(Context ctx) {
+        applyBase(base(ctx));
     }
 
     /** False until the care feed has been downloaded at least once. */
