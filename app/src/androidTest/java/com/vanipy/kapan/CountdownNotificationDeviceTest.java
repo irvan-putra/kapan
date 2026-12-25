@@ -79,13 +79,26 @@ public class CountdownNotificationDeviceTest {
             out.write(care.getBytes(StandardCharsets.UTF_8));
         }
 
-        Countdown.setEnabled(ctx, true);
-        Countdown.refresh(ctx);
+        // The grant and the notify both settle a moment after they are asked for, and a run that
+        // reads once right afterwards sees an empty list often enough to be a flaky gate. Wait for
+        // the permission, then keep posting until the OS lists it.
+        long waitUntil = System.currentTimeMillis() + 10_000L;
+        while (!Countdown.canPost(ctx) && System.currentTimeMillis() < waitUntil) {
+            Thread.sleep(100L);
+        }
+        assertTrue("this device would not let kapan post a notification at all",
+                Countdown.canPost(ctx));
 
+        Countdown.setEnabled(ctx, true);
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
         Notification posted = null;
-        for (StatusBarNotification sbn : nm.getActiveNotifications()) {
-            if (sbn.getId() == Countdown.ID) posted = sbn.getNotification();
+        waitUntil = System.currentTimeMillis() + 10_000L;
+        while (posted == null && System.currentTimeMillis() < waitUntil) {
+            Countdown.refresh(ctx);
+            for (StatusBarNotification sbn : nm.getActiveNotifications()) {
+                if (sbn.getId() == Countdown.ID) posted = sbn.getNotification();
+            }
+            if (posted == null) Thread.sleep(500L);
         }
         assertNotNull("the countdown notification was not posted on the device", posted);
         assertNotNull("the countdown must carry a body to draw the number in",
