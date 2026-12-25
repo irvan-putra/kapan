@@ -2,9 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- The app shows public event/film listings fetched from vanipy.com.
-         This is the only permission; listings cache on the phone for
-         offline reading and the widget refreshes at most every few hours. -->
+         INTERNET is what the listings need; listings cache on the phone for
+         offline reading and the widget refreshes at most every few hours.
+         POST_NOTIFICATIONS is the optional countdown notification (the next pick,
+         counting down in place). It is off by default, asked for only when the
+         switch in the app is turned on, and never used for anything else. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:label="kapan"

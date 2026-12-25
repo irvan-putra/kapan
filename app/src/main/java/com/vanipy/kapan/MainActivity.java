@@ -2,6 +2,8 @@ package com.vanipy.kapan;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -25,6 +27,7 @@ import java.util.List;
 public class MainActivity extends Activity {
 
     private static final long STALE_MS = 6L * 3_600_000L;
+    private static final int REQ_NOTIFY = 41;
 
     private LinearLayout content;
     private TextView status;
@@ -138,6 +141,7 @@ public class MainActivity extends Activity {
                 }
                 render();
                 KapanWidget.updateAll(this);
+                Countdown.refresh(this);
             });
         }).start();
     }
@@ -162,6 +166,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         rlp.setMargins(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 8));
         content.addView(refresh, rlp);
+        addCountdownToggle();
 
         List<KapanData.Item> items = KapanData.items(this, audience);
         if (items.isEmpty()) {
@@ -196,6 +201,49 @@ public class MainActivity extends Activity {
                 + "every card opens its own source page.");
         Ui.pad(foot, this, 8, 20, 8, 8);
         content.addView(foot);
+    }
+
+    /**
+     * The countdown notification switch. Off until he turns it on, and the permission is
+     * asked for at this moment rather than at launch: kapan has no business asking for
+     * notifications before he has said he wants one.
+     */
+    private void addCountdownToggle() {
+        Button toggle = new Button(this);
+        toggle.setAllCaps(false);
+        toggle.setTextSize(12f);
+        toggle.setText(Countdown.enabled(this)
+                ? "countdown notification: on" : "countdown notification: off");
+        toggle.setOnClickListener(v -> setCountdownOn(!Countdown.enabled(this)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(Ui.dp(this, 4), 0, Ui.dp(this, 4), Ui.dp(this, 8));
+        content.addView(toggle, lp);
+    }
+
+    void setCountdownOn(boolean on) {
+        if (on && Build.VERSION.SDK_INT >= 33 && !Countdown.canPost(this)) {
+            requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIFY);
+            return;
+        }
+        Countdown.setEnabled(this, on);
+        Countdown.refresh(this);
+        render();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_NOTIFY) return;
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            Countdown.setEnabled(this, true);
+            Countdown.refresh(this);
+        } else {
+            // stayed off: nothing is posted and the switch stays where it was
+            Toast.makeText(this, "notifications are off for kapan - allow them in the phone's settings",
+                    Toast.LENGTH_LONG).show();
+        }
+        render();
     }
 
     /** Personal countdowns: published care picks plus on-device going marks. */
@@ -351,6 +399,7 @@ public class MainActivity extends Activity {
                 }
                 render();
                 KapanWidget.updateAll(this);
+                Countdown.refresh(this);
             });
             card.addView(mark);
         }

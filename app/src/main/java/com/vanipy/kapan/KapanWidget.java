@@ -63,6 +63,7 @@ public class KapanWidget extends AppWidgetProvider {
     private static void renderAll(Context ctx, AppWidgetManager mgr, int[] ids) {
         for (int id : ids) renderOne(ctx, mgr, id);
         mgr.notifyAppWidgetViewDataChanged(ids, R.id.w_list);
+        Countdown.refresh(ctx);
     }
 
     private static int cells(Bundle options, String key) {
