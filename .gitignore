@@ -6,3 +6,6 @@ local.properties
 *.keystore
 .idea/
 .DS_Store
+
+# The pinned bombadil binary and the trace a run keeps (tools/bootstrap.py)
+.tools/
