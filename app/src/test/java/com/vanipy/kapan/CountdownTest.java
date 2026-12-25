@@ -107,7 +107,7 @@ public class CountdownTest {
 
         // the number is the body, ticking, while the deadline is inside a day
         android.widget.RemoteViews body = Countdown.body(ctx, System.currentTimeMillis(), start,
-                "detail");
+                "Hexed", "detail");
         assertNotNull(body);
         android.view.View v = body.apply(ctx, null);
         android.widget.Chronometer chrono = v.findViewById(R.id.n_chrono);
@@ -121,6 +121,9 @@ public class CountdownTest {
         assertEquals(android.view.View.GONE, v.findViewById(R.id.n_big).getVisibility());
         assertEquals("time left",
                 ((android.widget.TextView) v.findViewById(R.id.n_label)).getText().toString());
+        // the header shows the app, not the pick, so the name has to be in the body
+        assertEquals("Hexed",
+                ((android.widget.TextView) v.findViewById(R.id.n_title)).getText().toString());
 
         android.app.NotificationChannel ch = nm().getNotificationChannel(Countdown.CHANNEL);
         assertEquals(NotificationManager.IMPORTANCE_LOW, ch.getImportance());
@@ -280,7 +283,7 @@ public class CountdownTest {
         assertNotNull(posted());
 
         android.widget.RemoteViews body =
-                Countdown.body(ctx, System.currentTimeMillis(), start, "detail");
+                Countdown.body(ctx, System.currentTimeMillis(), start, "Hexed", "detail");
         android.view.View v = body.apply(ctx, null);
         // a chronometer on a date three days out would read as a four-digit hour count
         assertEquals(android.view.View.GONE, v.findViewById(R.id.n_chrono).getVisibility());
@@ -318,7 +321,7 @@ public class CountdownTest {
                 throw new IllegalStateException("no layout for you");
             };
             assertNull(Countdown.body(ctx, System.currentTimeMillis(),
-                    System.currentTimeMillis() + HOUR, "detail"));
+                    System.currentTimeMillis() + HOUR, "Hexed", "detail"));
         } finally {
             Countdown.layout = saved;
         }

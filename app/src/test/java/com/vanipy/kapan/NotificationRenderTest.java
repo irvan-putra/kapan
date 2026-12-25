@@ -47,7 +47,7 @@ public class NotificationRenderTest {
         Context ctx = RuntimeEnvironment.getApplication();
         long now = System.currentTimeMillis();
         RemoteViews views = Countdown.body(ctx, now, now + 2 * 3_600_000L + 36 * 60_000L,
-                "wed, 25 nov · 12:00 wib · going");
+                "Hexed", "wed, 25 nov · 12:00 wib · going");
         File out = new File("build/outputs/ui/notification-countdown.png");
         render(views.apply(ctx, null), out, 900);
         if (out.length() < 5000) throw new AssertionError("render produced no image");
@@ -58,7 +58,7 @@ public class NotificationRenderTest {
         Context ctx = RuntimeEnvironment.getApplication();
         long now = System.currentTimeMillis();
         RemoteViews views = Countdown.body(ctx, now, now + 3L * 24 * 3_600_000L + 4 * 3_600_000L,
-                "fri, 27 mar · 19:00 wib · hosting");
+                "Seminar", "fri, 27 mar · 19:00 wib · hosting");
         File out = new File("build/outputs/ui/notification-countdown-days.png");
         render(views.apply(ctx, null), out, 900);
         if (out.length() < 5000) throw new AssertionError("render produced no image");

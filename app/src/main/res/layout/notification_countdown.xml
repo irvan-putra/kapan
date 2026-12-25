@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The countdown notification's body: the label small on top, the number underneath as
-     the largest thing in the notification, and one small line of detail. The number is a
+<!-- The countdown notification's body: the pick's name as the title line, the label small
+     under it, the number underneath as the largest thing in the notification, and one small
+     line of detail. The number is a
      Chronometer while the deadline is inside a day, because that is the range where a
      ticking figure reads well; further out the same slot shows "3d 4h" instead. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -11,6 +12,15 @@
     android:paddingEnd="16dp"
     android:paddingTop="10dp"
     android:paddingBottom="10dp">
+
+    <TextView
+        android:id="@+id/n_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
 
     <TextView
         android:id="@+id/n_label"

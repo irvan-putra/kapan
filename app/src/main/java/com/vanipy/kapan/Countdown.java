@@ -59,7 +59,7 @@ public final class Countdown {
     }
 
     /**
-     * The body: the label, the number, the detail. The number is a Chronometer view while the
+     * The body: the name as the title line, the label, the number, the detail. The number is a Chronometer view while the
      * deadline is inside a day, so the system ticks it without the app running; further out the
      * same slot carries "3d 4h", because a chronometer on a date next week reads as a four-digit
      * hour count. Null when the layout cannot be built or filled, which is the caller's cue to
@@ -74,7 +74,8 @@ public final class Countdown {
         return elapsedMillis + (deadlineMillis - nowMillis);
     }
 
-    static RemoteViews body(Context ctx, long nowMillis, long deadlineMillis, String detail) {
+    static RemoteViews body(Context ctx, long nowMillis, long deadlineMillis, String title,
+            String detail) {
         RemoteViews views;
         try {
             views = layout.apply(ctx);
@@ -84,6 +85,9 @@ public final class Countdown {
             return null;
         }
         if (views == null) return null;
+        // DecoratedCustomViewStyle draws the app name in the header and drops the notification's
+        // own title, so the name of the pick has to be inside the body or it is nowhere.
+        views.setTextViewText(R.id.n_title, title);
         long left = deadlineMillis - nowMillis;
         boolean ticking = left <= TICKING_WITHIN_MS;
         views.setTextViewText(R.id.n_label, ticking ? "time left" : "coming up");
@@ -148,7 +152,7 @@ public final class Countdown {
 
         // the number as the body, the shape he pointed at; the system chronometer is the
         // fallback so a countdown is never simply absent
-        RemoteViews views = body(ctx, now, next.start, meta.toString());
+        RemoteViews views = body(ctx, now, next.start, next.title, meta.toString());
         if (views != null) {
             builder.setStyle(new Notification.DecoratedCustomViewStyle())
                     .setCustomContentView(views)
