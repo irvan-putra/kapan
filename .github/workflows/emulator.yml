@@ -1,0 +1,76 @@
+name: emulator
+
+# The countdown notification on a real SystemUI. The unit tests prove the layout and the flags;
+# only a device shows whether the number renders as the biggest thing in the notification and
+# whether it ticks. The run posts it from an instrumented test, then screenshots the shade and
+# keeps the OS's own record of the notification as evidence.
+#
+# Separate from the coverage job on purpose: this one needs KVM, a device and about ten minutes,
+# and the countdown is the only part of the app that has anything device-only to prove.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/main/java/com/vanipy/kapan/Countdown.java"
+      - "app/src/main/res/layout/notification_countdown.xml"
+      - "app/src/androidTest/**"
+      - ".github/workflows/emulator.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kapan-emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x ./gradlew
+      - name: Build the app and its device test
+        run: ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+      - name: enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: The countdown on a real shade
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot-save -noaudio -no-boot-anim -camera-back none -memory 2048
+          script: |
+            set -e
+            ./gradlew --no-daemon connectedDebugAndroidTest
+            adb shell cmd statusbar expand-notifications
+            sleep 3
+            adb exec-out screencap -p > kapan-countdown-shade.png
+            adb shell dumpsys notification --noredact > notif-countdown.txt
+            adb shell cmd statusbar collapse
+            # the OS's own record: the body is this app's layout, and it is a decorated custom view
+            grep -F 'contentView=com.vanipy.kapan/' notif-countdown.txt || { echo "FAIL: the countdown body is not the app's own layout"; exit 1; }
+            grep -F 'android.template=String (android.app.Notification$DecoratedCustomViewStyle)' notif-countdown.txt || { echo "FAIL: the countdown is not a decorated custom view"; exit 1; }
+            grep 'channel=countdown' notif-countdown.txt || { echo "FAIL: no notification on the countdown channel"; exit 1; }
+      - name: upload the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence
+          path: |
+            kapan-countdown-shade.png
+            notif-countdown.txt
+            app/build/reports/androidTests/connected/**
