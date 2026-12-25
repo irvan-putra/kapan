@@ -48,6 +48,7 @@ public class CountdownNotificationDeviceTest {
 
     @Test
     public void theCountdownIsPostedOnTheDevice() throws Exception {
+        // the emulator script screenshots the shade while this test is still running
         Context ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
         // one pick, two hours and thirty-six minutes out: the number the reference showed
@@ -72,6 +73,9 @@ public class CountdownNotificationDeviceTest {
         assertTrue("the countdown is silent by design",
                 nm.getNotificationChannel(posted.getChannelId()).getImportance()
                         <= NotificationManager.IMPORTANCE_LOW);
-        // leave it posted: the emulator script screenshots the shade right after this returns
+        // Hold the process open while the emulator script screenshots the shade: the run that
+        // force-stops the app afterwards takes its notifications with it, and a screenshot of an
+        // empty shade proves nothing. The script starts this in the background and waits.
+        Thread.sleep(30_000L);
     }
 }
