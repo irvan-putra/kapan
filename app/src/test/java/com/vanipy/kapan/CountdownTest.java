@@ -103,10 +103,20 @@ public class CountdownTest {
         assertNotNull(n);
         assertEquals("Hexed", n.extras.getCharSequence(Notification.EXTRA_TITLE).toString());
         assertTrue(n.extras.getCharSequence(Notification.EXTRA_TEXT).toString().endsWith("· hosting"));
-        assertEquals(start, n.when);
-        assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER));
-        assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN));
         assertNotNull("tapping it opens kapan", n.contentIntent);
+
+        // the number is the body, ticking, while the deadline is inside a day
+        android.widget.RemoteViews body = Countdown.body(ctx, System.currentTimeMillis(), start,
+                "detail");
+        assertNotNull(body);
+        android.view.View v = body.apply(ctx, null);
+        android.widget.Chronometer chrono = v.findViewById(R.id.n_chrono);
+        assertEquals(android.view.View.VISIBLE, chrono.getVisibility());
+        assertTrue(chrono.isCountDown());
+        assertEquals(start, chrono.getBase());
+        assertEquals(android.view.View.GONE, v.findViewById(R.id.n_big).getVisibility());
+        assertEquals("time left",
+                ((android.widget.TextView) v.findViewById(R.id.n_label)).getText().toString());
 
         android.app.NotificationChannel ch = nm().getNotificationChannel(Countdown.CHANNEL);
         assertEquals(NotificationManager.IMPORTANCE_LOW, ch.getImportance());
@@ -255,5 +265,58 @@ public class CountdownTest {
             }
         }
         return null;
+    }
+
+    @Test
+    public void aDeadlineFurtherOutShowsDaysInsteadOfAChronometer() throws Exception {
+        long start = System.currentTimeMillis() + 3L * 24 * HOUR + 4 * HOUR;
+        onePick(start, "going");
+        Countdown.setEnabled(ctx, true);
+        Countdown.refresh(ctx);
+        assertNotNull(posted());
+
+        android.widget.RemoteViews body =
+                Countdown.body(ctx, System.currentTimeMillis(), start, "detail");
+        android.view.View v = body.apply(ctx, null);
+        // a chronometer on a date three days out would read as a four-digit hour count
+        assertEquals(android.view.View.GONE, v.findViewById(R.id.n_chrono).getVisibility());
+        android.widget.TextView big = v.findViewById(R.id.n_big);
+        assertEquals(android.view.View.VISIBLE, big.getVisibility());
+        assertTrue(big.getText().toString().startsWith("3d"));
+        assertEquals("coming up",
+                ((android.widget.TextView) v.findViewById(R.id.n_label)).getText().toString());
+    }
+
+    @Test
+    public void aLayoutThatWillNotBuildFallsBackToTheSystemChronometer() throws Exception {
+        long start = System.currentTimeMillis() + HOUR;
+        onePick(start, "going");
+        Countdown.setEnabled(ctx, true);
+        java.util.function.Function<Context, android.widget.RemoteViews> saved = Countdown.layout;
+        try {
+            Countdown.layout = c -> null;
+            Countdown.refresh(ctx);
+        } finally {
+            Countdown.layout = saved;
+        }
+        Notification n = posted();
+        assertNotNull(n);
+        assertEquals(start, n.when);
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER));
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN));
+    }
+
+    @Test
+    public void aLayoutThatThrowsIsAFallbackNotACrash() throws Exception {
+        java.util.function.Function<Context, android.widget.RemoteViews> saved = Countdown.layout;
+        try {
+            Countdown.layout = c -> {
+                throw new IllegalStateException("no layout for you");
+            };
+            assertNull(Countdown.body(ctx, System.currentTimeMillis(),
+                    System.currentTimeMillis() + HOUR, "detail"));
+        } finally {
+            Countdown.layout = saved;
+        }
     }
 }

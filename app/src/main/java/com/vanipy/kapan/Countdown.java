@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.widget.RemoteViews;
 
 /**
  * The countdown notification: the next pick from the personal list, with the system
@@ -27,6 +28,12 @@ public final class Countdown {
     static final String CHANNEL = "countdown";
     static final int ID = 1;
     private static final String KEY_ON = "countdown_on";
+    /** Inside a day a ticking number reads well; further out it would be a four-digit hour count. */
+    static final long TICKING_WITHIN_MS = 24L * 3_600_000L;
+
+    // A test swaps this to prove the fallback, which is otherwise unreachable on purpose.
+    static volatile java.util.function.Function<Context, RemoteViews> layout = ctx ->
+            new RemoteViews(ctx.getPackageName(), R.layout.notification_countdown);
 
     private Countdown() {}
 
@@ -48,6 +55,40 @@ public final class Countdown {
         if (Build.VERSION.SDK_INT < 33) return true;
         // a real context always answers this service; there is no arm to write for null
         return ctx.getSystemService(NotificationManager.class).areNotificationsEnabled();
+    }
+
+    /**
+     * The body: the label, the number, the detail. The number is a Chronometer view while the
+     * deadline is inside a day, so the system ticks it without the app running; further out the
+     * same slot carries "3d 4h", because a chronometer on a date next week reads as a four-digit
+     * hour count. Null when the layout cannot be built or filled, which is the caller's cue to
+     * fall back to the system chronometer.
+     */
+    static RemoteViews body(Context ctx, long nowMillis, long deadlineMillis, String detail) {
+        RemoteViews views;
+        try {
+            views = layout.apply(ctx);
+        } catch (RuntimeException e) {
+            // a layout that will not build is the caller's cue to fall back, not a crash in a
+            // notification: the deadline is still worth showing
+            return null;
+        }
+        if (views == null) return null;
+        long left = deadlineMillis - nowMillis;
+        boolean ticking = left <= TICKING_WITHIN_MS;
+        views.setTextViewText(R.id.n_label, ticking ? "time left" : "coming up");
+        views.setViewVisibility(R.id.n_chrono,
+                ticking ? android.view.View.VISIBLE : android.view.View.GONE);
+        views.setViewVisibility(R.id.n_big,
+                ticking ? android.view.View.GONE : android.view.View.VISIBLE);
+        if (ticking) {
+            views.setChronometer(R.id.n_chrono, deadlineMillis, null, true);
+            views.setChronometerCountDown(R.id.n_chrono, true);
+        } else {
+            views.setTextViewText(R.id.n_big, Format.untilShort(nowMillis, deadlineMillis));
+        }
+        views.setTextViewText(R.id.n_detail, detail);
+        return views;
     }
 
     /**
@@ -78,7 +119,8 @@ public final class Countdown {
         PendingIntent open = PendingIntent.getActivity(ctx, 0,
                 new Intent(ctx, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
 
-        Notification notif = new Notification.Builder(ctx, CHANNEL)
+        long now = System.currentTimeMillis();
+        Notification.Builder builder = new Notification.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher)
                 .setContentTitle(next.title)
                 .setContentText(meta.toString())
@@ -86,12 +128,21 @@ public final class Countdown {
                 // the deadline: SystemUI counts down to it, and it is the item's own start
                 .setWhen(next.start)
                 .setShowWhen(true)
-                .setUsesChronometer(true)
-                .setChronometerCountDown(true)
                 .setOnlyAlertOnce(true)
                 .setAutoCancel(true)
-                .setContentIntent(open)
-                .build();
+                .setContentIntent(open);
+
+        // the number as the body, the shape he pointed at; the system chronometer is the
+        // fallback so a countdown is never simply absent
+        RemoteViews views = body(ctx, now, next.start, meta.toString());
+        if (views != null) {
+            builder.setStyle(new Notification.DecoratedCustomViewStyle())
+                    .setCustomContentView(views)
+                    .setCustomBigContentView(views);
+        } else {
+            builder.setUsesChronometer(true).setChronometerCountDown(true);
+        }
+        Notification notif = builder.build();
         nm.notify(ID, notif);
     }
 }
