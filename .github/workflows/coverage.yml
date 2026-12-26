@@ -34,10 +34,14 @@ jobs:
           validate-wrappers: false
       - name: Ensure Gradle wrapper is executable
         run: chmod +x ./gradlew
-      - name: Unit tests under coverage, then the report
-        run: ./gradlew --no-daemon testDebugUnitTest jacocoTestReport
-      # The suite is at 100% on all four measures, so this step now fails the run: nothing may
-      # drop, nothing may sit at zero, and a file that gains coverage must bring the record with it.
+      # The tests, then the report, then the gate, each judging what it found. The report used to
+      # ride in the same Gradle invocation as the tests, so a failing suite produced no report at
+      # all and the recorder had nothing to record.
+      - name: Unit tests under coverage
+        run: ./gradlew --no-daemon testDebugUnitTest
+      - name: The JaCoCo report, whatever the tests did
+        if: always()
+        run: ./gradlew --no-daemon jacocoTestReport
       - name: Coverage gate
         if: always()
         run: python3 tools/coverage-gate.py
