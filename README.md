@@ -70,8 +70,6 @@ ideas, not built yet.
 
 - **event-day countdown pill (idea).** on the day of a countdown the user cares about, an android 16 live update (promoted ongoing notification) shows the hours left as the status-bar chip, with an action that opens the event in kapan. it appears only on the event day - a weeks-long pill would be a re-engagement ping, which live updates are not for - and clears when the event starts. below android 16 it degrades to a normal ongoing notification. background: [continue reading pill](https://vanipy.com/kaji/continue-reading-pill/). nothing built. Tracked as issue #2.
 
-- **the page's own script is measured in a browser (started).** `tools/coverage.mjs` loads `site/` in headless Chrome, drives the audiences, the city chips and the city pages, and prints the ranges the inline script actually ran: 100 of 141 on the front page, 39 of 79 on Jakarta today. the gap is the empty-audience branches and the countdown ticker, which needs a run where something is upcoming. Tracked as issue #6.
-
 - [#5 Drive the site in a real browser before it deploys](https://github.com/irvan-putra/kapan/issues/5)
 
 ## license
