@@ -1,10 +1,10 @@
 {
   "check": "luma-profile",
-  "ran_at": "2026-12-29T11:06:28+07:00",
+  "ran_at": "2026-12-30T13:14:36+07:00",
   "status": "ok",
   "http_status": 200,
   "content_sha256": "9ef64d559c56367e11776ea793462a39162f7380258e4ebeb84cb79fed96ba52",
-  "content_note": "counters only: {'hosted': 56, 'attended': 130} -> {'hosted': 56, 'attended': 131}",
+  "content_note": "unchanged",
   "content_text": "Irvan Putra \u00b7 Luma Skip to Content Discover Events Sign In Irvan Putra @ irvanipy Still looking for his own universe. Joined May 2023 56 Hosted 131 Attended",
   "counters": {
     "hosted": 56,
