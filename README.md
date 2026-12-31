@@ -78,6 +78,11 @@ ideas, not built yet.
 
 agpl-3.0. see LICENSE.
 
+## Roadmap
+
+- [#2 Event-day countdown pill](https://github.com/irvan-putra/kapan/issues/2)
+
+
 ---
 
 Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
