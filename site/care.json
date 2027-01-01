@@ -1,44 +1,8 @@
 {
  "app": "kapan",
- "generated_at": "2026-12-11T03:53:22.519664Z",
+ "generated_at": "2027-01-01T07:12:41.548320Z",
  "timezone": "Asia/Jakarta",
  "items": [
-  {
-   "uid": "film-hexed",
-   "title": "Hexed",
-   "start": "2026-11-26T17:00:00Z",
-   "end": "2026-12-16T17:00:00Z",
-   "kind": "film",
-   "role": "watching",
-   "url": "https://m.21cineplex.com/movies/26HEXD",
-   "where": "cinemas across indonesia",
-   "poster": "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HEXD.jpg",
-   "date_only": true
-  },
-  {
-   "uid": "care-icmeethub35iccomendyear2026gathering-2026-12-10",
-   "title": "iC-MeetHub #35 \"iCCom End Year 2026 Gathering\"",
-   "start": "2026-12-10T11:00:00Z",
-   "end": null,
-   "kind": "event",
-   "role": "going",
-   "url": "https://idcloudcommunity.org/event/ic-meethub35/",
-   "where": "Cozwin Coffe & Ice Cream, Jatinegara",
-   "poster": null,
-   "date_only": false
-  },
-  {
-   "uid": "luma-evt-gyknpZXrOtqGtGr",
-   "title": "PythonID Jakarta December 2026 Meetup",
-   "start": "2026-12-12T07:00:00Z",
-   "end": "2026-12-12T10:00:00Z",
-   "kind": "event",
-   "role": "hosting",
-   "url": "https://lu.ma/unr7xdpf",
-   "where": "Cozwin coffee & ice cream",
-   "poster": "https://images.lumacdn.com/uploads/j7/e34438b4-9133-402f-9abf-f0b855485396.jpg",
-   "date_only": false
-  },
   {
    "uid": "film-avengersdoomsday",
    "title": "Avengers: Doomsday",
@@ -50,42 +14,6 @@
    "where": "cinemas across indonesia",
    "poster": "https://lumiere-a.akamaihd.net/v1/images/doomsday-teaser_62621027.jpeg?region=0%2C0%2C743%2C1100",
    "date_only": true
-  },
-  {
-   "uid": "luma-evt-4A4IQeYbKHhugyG",
-   "title": "Diskusi Santai Jakarta",
-   "start": "2026-12-17T02:00:00Z",
-   "end": "2026-12-17T05:00:00Z",
-   "kind": "event",
-   "role": "hosting",
-   "url": "https://luma.com/95tbtk73",
-   "where": "Kopi Se-Indonesia Signature Menteng",
-   "poster": "https://images.lumacdn.com/gallery-images/9r/90e41734-7f29-4f90-91da-a6ccb941a879.png",
-   "date_only": false
-  },
-  {
-   "uid": "curated-codexcommunityonlinemeetup-2026-12-19",
-   "title": "Codex Community Online Meetup",
-   "start": "2026-12-19T09:00:00Z",
-   "end": "2026-12-19T10:30:00Z",
-   "kind": "event",
-   "role": "going",
-   "url": "https://luma.com/e8k42d81",
-   "where": "online",
-   "poster": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3y/207af08d-9fc6-4060-9192-a5251e2a440f.png",
-   "date_only": false
-  },
-  {
-   "uid": "luma-evt-jkvPPtCG1Vu97jV",
-   "title": "AI for Indonesia Hackathon (early interest check)",
-   "start": "2027-01-30T01:00:00Z",
-   "end": "2027-01-30T14:00:00Z",
-   "kind": "event",
-   "role": "going",
-   "url": "https://luma.com/gkfaddxl",
-   "where": "Jakarta",
-   "poster": "https://images.lumacdn.com/uploads/22/26e59d4b-460d-40e1-a7b8-23eec6c83dd5.png",
-   "date_only": false
   }
  ]
 }

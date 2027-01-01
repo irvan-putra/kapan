@@ -1,0 +1,107 @@
+{
+ "https://api.lu.ma/ics/get?entity=calendar&id=cal-H0SGDeMJ0U7BhYg": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "W/\"37c5d61678c7069cb630556fe83411ea\"",
+  "last_modified": null
+ },
+ "https://api.lu.ma/ics/get?entity=calendar&id=cal-yrYsEKDQ91hPMWy": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "W/\"45335aa34a5793b41cc9ae455e74cebe\"",
+  "last_modified": null
+ },
+ "https://gdg.community.dev/gdg-bandung/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "\"da33810136534897e4c53954970af4ba\"",
+  "last_modified": null
+ },
+ "https://gdg.community.dev/gdg-cloud-jakarta/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "\"d6849fbe31cfd724c63c2ec4223068e2\"",
+  "last_modified": null
+ },
+ "https://gdg.community.dev/gdg-jakarta/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "\"9b0a1c61dc4e7959c393150344d66bad\"",
+  "last_modified": null
+ },
+ "https://gdg.community.dev/gdg-jogjakarta/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "\"b718cd5e39cf88593c83c383564286da\"",
+  "last_modified": null
+ },
+ "https://gdg.community.dev/gdg-surabaya/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": "\"a410f83a34fae3c3ed8b1e0499019700\"",
+  "last_modified": null
+ },
+ "https://lu.ma/bandung": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://lu.ma/jakarta": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://lu.ma/surabaya": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/aws-sbg-at-university-of-amikom-yogyakarta/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/aws-ug-jakarta/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/aws-user-group-jogja/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/flutter-jakarta/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/gdg-jakarta/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/gdg-jogjakarta/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/jakarta-node-js-meetup/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/jakartas-linux-open-source-software-meetup-group/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/owasp-jakarta-chapter/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/python-id/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ },
+ "https://www.meetup.com/yogyakarta-wordpress-meetup/events/ical/": {
+  "checked_at": "2027-01-01T07:12:41.548320Z",
+  "etag": null,
+  "last_modified": null
+ }
+}
